@@ -1,0 +1,157 @@
+---
+import Site from '../layouts/Site.astro';
+import LocalBand from '../components/site/LocalBand.astro';
+import ContactCta from '../components/site/ContactCta.astro';
+
+const title = 'About Ian Baker - LightJuice Web Design, Bicester';
+const description =
+  'Ian Baker has been designing and building websites for 25 years. LightJuice is his one-person web design studio in Bicester, working with local businesses across Oxfordshire.';
+---
+
+<Site title={title} description={description} active="about">
+  <section class="wrap hero hero--full">
+    <div class="hero-copy">
+      <p class="eyebrow">About</p>
+      <h1>I'm Ian. <span class="hl">25 years</span> of building websites that work for the people who own them.</h1>
+      <p class="lede">
+        Design and development, done by one person in Bicester. The person who draws your site also builds it, launches
+        it and answers the phone when something needs changing.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Have a chat <span class="arrow">→</span></a>
+        <span class="or">or call <a href="tel:07984204687">07984 204687</a></span>
+      </div>
+      <div class="hero-facts">
+        <span><strong>Design</strong> and front-end</span>
+        <span><strong>PHP &amp; WordPress</strong> back-end</span>
+        <span><strong>Hosting, email</strong> and DNS</span>
+      </div>
+    </div>
+    <div class="feature-media" style="align-self:center">
+      <img src="/images/2025/07/ian-baker-profile-picture.webp" alt="Ian Baker" width="300" height="300" />
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head">
+      <p class="eyebrow">Experience</p>
+      <h2>Two and a half decades of doing this properly.</h2>
+      <p class="lede">
+        Agencies, in-house teams, and a long stretch freelancing — for clients from the arts and music to manufacturing,
+        foreign currency and service businesses.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item">
+        <span class="when">Now</span>
+        <div>
+          <h3>LightJuice — Bicester</h3>
+          <p>Bespoke design, coding and consultancy for local businesses and individuals. A small number of projects at a time, so the work stays personal.</p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <span class="when">In-house</span>
+        <div>
+          <h3>Oxford Study Courses</h3>
+          <p>Responsible for a team running all in-house website and back-office development for a company turning over £5 million annually.</p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <span class="when">Freelance</span>
+        <div>
+          <h3>Web design &amp; development</h3>
+          <p>Websites for a wide variety of clients — arts, music, foreign currency, manufacturing and service industries, plus long-running partnerships with studios such as Fatline.</p>
+        </div>
+      </article>
+      <article class="tl-item">
+        <span class="when">Earlier</span>
+        <div>
+          <h3>Design and code, from the ground up</h3>
+          <p>Hand-coded HTML and CSS long before page builders existed. That grounding is why the sites stay fast, clean and easy to maintain years later.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="sec-head">
+      <p class="eyebrow">Skills</p>
+      <h2>Full stack, without the theatre.</h2>
+    </div>
+    <div class="skills">
+      <div>
+        <h3>WordPress</h3>
+        <ul>
+          <li>Custom theme design</li>
+          <li>Bespoke plugin creation</li>
+          <li>WooCommerce setup</li>
+          <li>Subscriptions &amp; programming</li>
+          <li>Troubleshooting</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Technical</h3>
+        <ul>
+          <li>Expert PHP knowledge</li>
+          <li>JavaScript programming</li>
+          <li>CSS expertise</li>
+          <li>Semantic HTML</li>
+          <li>API programming</li>
+          <li>AI workflow</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hosting</h3>
+        <ul>
+          <li>DNS knowledge</li>
+          <li>Hosting experience</li>
+          <li>Linux admin</li>
+          <li>Email setup</li>
+          <li>AWS experience</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Design</h3>
+        <ul>
+          <li>Photoshop expertise</li>
+          <li>Adobe suite</li>
+          <li>Figma</li>
+          <li>Layout &amp; typography</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Database</h3>
+        <ul>
+          <li>Extensive MySQL</li>
+          <li>Design &amp; optimisation</li>
+          <li>Backups &amp; security</li>
+          <li>Data structure</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <LocalBand
+    eyebrow="Local knowledge"
+    heading="Bicester isn't a mailing address — it's where the work happens."
+    text="Local insight, face-to-face collaboration and responsive support that remote agencies can't match. I know the towns, the villages, and what people round here are typing into Google."
+    cta={{ label: 'Arrange a meeting', href: '/contact/' }}
+    points={[
+      { title: 'Strong local market understanding', note: 'Bicester, Brackley, Banbury, Buckingham and the villages.' },
+      { title: 'Better communication', note: 'Same timezone, clearer conversations, fewer delays.' },
+      { title: 'Face-to-face collaboration', note: 'Feedback in person, interpreted properly.' },
+      { title: 'Local SEO advantage', note: 'Visible for the location-based searches that matter.' },
+    ]}
+  />
+
+  <ContactCta
+    eyebrow="Say hello"
+    heading="No sales pitch. Just a conversation."
+    lede="If you're not sure whether you need a new site or a bit of care and attention on the current one, that's exactly the sort of thing worth talking about."
+    need={false}
+    messageLabel="Your message"
+    messagePlaceholder="A sentence or two about your business is plenty."
+    submitLabel="Send message"
+  />
+</Site>

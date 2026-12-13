@@ -1,0 +1,11 @@
+---
+import Post from '../layouts/Post.astro';
+import content from '../content/pages/why-use-wordpress.html?raw';
+
+const title = 'Why use WordPress?';
+const description =
+  'The practical advantages of WordPress for a small business site: easy editing, plugins, e-commerce and room to grow.';
+const image = '/images/2025/04/web-design.webp';
+---
+
+<Post title={title} description={description} image={image} category="WordPress" html={content} />

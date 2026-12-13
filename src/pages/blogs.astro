@@ -1,0 +1,106 @@
+---
+import Site from '../layouts/Site.astro';
+import ContactCta from '../components/site/ContactCta.astro';
+
+const title = 'Journal - Web Design Notes from LightJuice';
+const description =
+  'Practical notes on WordPress, WooCommerce, performance and accessibility from Ian Baker, a web designer and developer in Bicester.';
+
+const posts = [
+  {
+    href: '/vibe-coding-when-ai-generated-wordpress-features-go-wrong/',
+    title: '“Vibe Coding”: When AI-Generated WordPress Features Go Wrong',
+    excerpt:
+      'LLMs make it easy to prompt a plugin into existence. The trouble starts when nobody reads what was generated.',
+    image: '/images/2026/01/web-design-vibe-coding.webp',
+    alt: 'Illustration about AI-generated WordPress code',
+  },
+  {
+    href: '/squarespace-accessibility/',
+    title: 'Squarespace accessibility',
+    excerpt:
+      'A Squarespace shop, a WCAG audit, and the issues that only appear when you look at the rendered page rather than the settings panel.',
+    image: '/images/2026/10/lightjuice-squarespace-accessibility.webp',
+    alt: 'Illustration showing accessibility issues on Squarespace',
+  },
+  {
+    href: '/how-to-optimise-a-woocommerce-shop-on-a-wordpress-website/',
+    title: 'How to Optimise a WooCommerce Shop on a WordPress Website',
+    excerpt:
+      'What actually moves the needle in a WooCommerce shop: browsing, product pages, checkout, speed and search visibility.',
+    image: '/images/2026/10/lightjuice-web-design-ecom.webp',
+    alt: 'Illustration about optimising an e-commerce website',
+  },
+  {
+    href: '/the-php-spaghetti-trap-why-wordpress-templates-feel-like-a-step-backward/',
+    title: 'The PHP Spaghetti Trap: Why WordPress Templates Feel Like a Step Backward',
+    excerpt:
+      'Diving into WooCommerce template overrides, and the tangle of copies, hooks and legacy code underneath.',
+    image: '/images/2026/01/web-design-spaghetti.webp',
+    alt: 'Illustration about tangled WordPress template code',
+  },
+  {
+    href: '/testing-new-code-in-wordpress/',
+    title: 'Testing new code in WordPress',
+    excerpt:
+      'AI writes a snippet in seconds. Testing it is the other seventy percent of the job, and the part that keeps the site online.',
+    image: '/images/2026/01/web-design-testing.webp',
+    alt: 'Illustration about testing website code',
+  },
+  {
+    href: '/how-to-add-code-to-woocommerce-subscriptions-template/',
+    title: 'How to add code to WooCommerce Subscriptions templates',
+    excerpt:
+      'The hooks and template structure you need when the WooCommerce Subscriptions documentation stops short.',
+    image: '/images/2025/11/lightjuice-woocommerce-subscription-hooks.webp',
+    alt: 'Illustration about WooCommerce Subscriptions template hooks',
+  },
+  {
+    href: '/why-use-wordpress/',
+    title: 'Why use WordPress?',
+    excerpt:
+      'The honest advantages of WordPress: editing content without code, a huge plugin ecosystem, and room to grow.',
+    image: '/images/2025/04/web-design.webp',
+    alt: 'WordPress website design',
+  },
+];
+---
+
+<Site title={title} description={description} active="blog">
+  <section class="wrap page-hero" style="max-width:900px">
+    <p class="eyebrow">Journal</p>
+    <h1>Notes from the workbench.</h1>
+    <p class="lede">
+      Practical writing about WordPress, performance and accessibility — the things that actually come up when you
+      build and look after websites for a living.
+    </p>
+  </section>
+
+  <section class="wrap sec--tight" style="padding-bottom:clamp(56px,7vw,104px)">
+    <div class="post-grid">
+      {
+        posts.map((post) => (
+          <article class="post-card">
+            <figure>
+              <img src={post.image} alt={post.alt} width="1024" height="512" loading="lazy" />
+            </figure>
+            <div class="pc-body">
+              <h2><a href={post.href}>{post.title}</a></h2>
+              <p>{post.excerpt}</p>
+            </div>
+            <a class="go" href={post.href}>Read the post <span class="arrow">→</span></a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <ContactCta
+    eyebrow="Something you're stuck on?"
+    heading="Bring it round for a look."
+    lede="If one of these has landed on your own site, tell me what is happening. I'll say whether it is a quick fix or a job worth doing properly."
+    need={false}
+    messageLabel="What are you trying to fix?"
+    messagePlaceholder="The shop is slow, a plugin update broke the layout, the checkout is losing sales…"
+  />
+</Site>

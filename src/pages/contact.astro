@@ -1,0 +1,68 @@
+---
+import Site from '../layouts/Site.astro';
+import ContactForm from '../components/site/ContactForm.astro';
+
+const title = 'Contact - LightJuice';
+const description =
+  'Tell Ian Baker about your website project in Bicester. Email info@lightjuice.co.uk, call 07984 204687, or send an enquiry — replies within one working day.';
+---
+
+<Site title={title} description={description} active="contact">
+  <section class="wrap contact-page" id="enquiry">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about your website.</h1>
+      <p class="lede">
+        Tell me a little about your business and what you'd like the site to do. I'll come back within one working day —
+        usually with a couple of questions and an honest view of what it'll take.
+      </p>
+
+      <div class="contact-direct">
+        <a href="mailto:info@lightjuice.co.uk"><span class="k">Email</span><b>info@lightjuice.co.uk</b></a>
+        <a href="tel:07984204687"><span class="k">Phone</span><b>07984 204687</b></a>
+        <span><span class="k">Where</span><b style="font-weight:400">Bicester, Oxfordshire</b></span>
+        <span><span class="k">Hours</span><b style="font-weight:400">Mon–Fri, 9am–6pm</b></span>
+      </div>
+
+      <div class="what-next">
+        <div><b>1</b><span>You send a note — no forms to fight, no jargon required.</span></div>
+        <div><b>2</b><span>We talk it through, in person or on the phone, and I give you a clear price.</span></div>
+        <div><b>3</b><span>Design, build, launch — and I'm still here afterwards.</span></div>
+      </div>
+    </div>
+
+    <ContactForm phone={true} need={true} />
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Bicester</li>
+        <li>Brackley</li>
+        <li>Banbury</li>
+        <li>Buckingham</li>
+        <li>Oxford</li>
+        <li>Bicester villages</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <p class="eyebrow">Prefer to talk?</p>
+        <h2 style="margin-top:18px">Ring me. It's usually quicker.</h2>
+        <p>
+          If you'd rather explain it out loud than type it, call 07984 204687. If I'm on a build I'll call you back the
+          same day.
+        </p>
+        <a class="btn btn--ghost" href="tel:07984204687">Call 07984 204687 <span class="arrow">→</span></a>
+      </div>
+      <ul class="points">
+        <li><span class="plus">+</span><span><b>No obligation</b><span class="note">A conversation costs nothing, and I'll say if you don't need me.</span></span></li>
+        <li><span class="plus">+</span><span><b>Straight answers</b><span class="note">Clear pricing, sensible timescales, no retained-agency speak.</span></span></li>
+        <li><span class="plus">+</span><span><b>Local</b><span class="note">Happy to meet in Bicester, or come to you.</span></span></li>
+      </ul>
+    </div>
+  </section>
+</Site>

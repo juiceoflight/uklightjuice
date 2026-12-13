@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/pages/home-page.html?raw';
+import pageCss from '../styles/pages/home-page.css?url';
+
+const title = "Home - LightJuice";
+const description = "Do you want a website that not only looks great but also helps your business grow? As a local web design freelancer based in Bicester I specialise in creating";
+const bodyClass = "wp-singular page-template-default page page-id-135 wp-custom-logo wp-embed-responsive wp-theme-astra wp-child-theme-lightjuice ast-desktop ast-page-builder-template ast-no-sidebar astra-4.14.4 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-theme-transparent-header ast-hfb-header ast-full-width-primary-header ast-full-width-layout astra-addon-4.13.14";
+---
+<Layout title={title} description={description} bodyClass={bodyClass} pageCss={pageCss} ogType="website">
+  <Fragment set:html={content} />
+</Layout>

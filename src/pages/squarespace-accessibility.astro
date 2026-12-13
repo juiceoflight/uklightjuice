@@ -1,0 +1,11 @@
+---
+import Post from '../layouts/Post.astro';
+import content from '../content/pages/squarespace-accessibility.html?raw';
+
+const title = 'Squarespace accessibility';
+const description =
+  'An accessibility audit of a Squarespace shop: the WCAG failures that only show up in the rendered page, and what it takes to fix them.';
+const image = '/images/2026/10/lightjuice-squarespace-accessibility.webp';
+---
+
+<Post title={title} description={description} image={image} category="Accessibility" html={content} />

@@ -1,0 +1,122 @@
+---
+interface Props {
+  id?: string;
+  need?: boolean;
+  phone?: boolean;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+  note?: string;
+}
+
+const {
+  id = 'enquiry',
+  need = true,
+  phone = false,
+  messageLabel = 'A little about the business',
+  messagePlaceholder = 'What you do, who you sell to, and what you’d like the website to do for you.',
+  submitLabel = 'Send enquiry',
+  note = 'Your details are only used to reply to this enquiry — nothing is added to a mailing list.',
+} = Astro.props;
+
+const sent = Astro.url.searchParams.get('sent');
+---
+
+<form class="form" action="/api/enquiry/" method="post" data-enquiry-form>
+  <div class="form-row">
+    <div class="field">
+      <label for={`${id}-name`}>Your name</label>
+      <input id={`${id}-name`} name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Jane Cooper" />
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email</label>
+      <input id={`${id}-email`} name="email" type="email" required maxlength="254" autocomplete="email" placeholder="jane@example.co.uk" />
+    </div>
+  </div>
+
+  {
+    (phone || need) && (
+      <div class="form-row">
+        {phone && (
+          <div class="field">
+            <label for={`${id}-phone`}>Phone (optional)</label>
+            <input id={`${id}-phone`} name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="07700 900123" />
+          </div>
+        )}
+        {need && (
+          <div class="field">
+            <label for={`${id}-need`}>What do you need?</label>
+            <select id={`${id}-need`} name="need">
+              <option>A new website</option>
+              <option>A redesign</option>
+              <option>An online shop</option>
+              <option>Speed or SEO improvements</option>
+              <option>Care and maintenance</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  <div class="field">
+    <label for={`${id}-message`}>{messageLabel}</label>
+    <textarea id={`${id}-message`} name="message" required maxlength="5000" placeholder={messagePlaceholder}></textarea>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-company`}>Company</label>
+    <input id={`${id}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <button class="btn" type="submit" data-submit>
+    {submitLabel} <span class="arrow">→</span>
+  </button>
+
+  {sent === '1' && <p class="form-status is-ok">Thanks — your enquiry has been sent. I'll reply within one working day.</p>}
+  {sent === '0' && <p class="form-status is-err">Sorry, that didn't send. Please email or call instead.</p>}
+  <p class="form-status" role="status" aria-live="polite" data-status></p>
+  <p class="form-note">{note}</p>
+</form>
+
+<script>
+  document.querySelectorAll('form[data-enquiry-form]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const status = form.querySelector('[data-status]');
+    const button = form.querySelector('[data-submit]');
+
+    const setStatus = (state: 'ok' | 'err' | 'pending' | '', message: string) => {
+      if (!status) return;
+      status.className = 'form-status' + (state ? ` is-${state}` : '');
+      status.textContent = message;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button instanceof HTMLButtonElement) button.disabled = true;
+      setStatus('pending', 'Sending…');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || 'Sorry, that didn’t send.');
+        }
+
+        form.reset();
+        setStatus('ok', 'Thanks — your enquiry has been sent. I’ll reply within one working day.');
+      } catch (error) {
+        setStatus('err', error instanceof Error ? error.message : 'Sorry, that didn’t send.');
+      } finally {
+        if (button instanceof HTMLButtonElement) button.disabled = false;
+      }
+    });
+  });
+</script>

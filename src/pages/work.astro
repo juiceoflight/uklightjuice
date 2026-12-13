@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/pages/work.html?raw';
+import pageCss from '../styles/pages/work.css?url';
+
+const title = "Work - LightJuice";
+const description = "Examples of recent website work";
+const bodyClass = "wp-singular page-template-default page page-id-1176 wp-custom-logo wp-embed-responsive wp-theme-astra wp-child-theme-lightjuice ast-desktop ast-page-builder-template ast-no-sidebar astra-4.14.4 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-hfb-header ast-full-width-primary-header ast-full-width-layout astra-addon-4.13.14";
+---
+<Layout title={title} description={description} bodyClass={bodyClass} pageCss={pageCss} ogType="website">
+  <Fragment set:html={content} />
+</Layout>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  active?: 'work' | 'services' | 'about' | 'blog' | 'contact';
+}
+
+const { active } = Astro.props;
+
+const links = [
+  { key: 'work', label: 'Work', href: '/#work' },
+  { key: 'services', label: 'Services', href: '/services/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'blog', label: 'Blog', href: '/blogs/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+] as const;
+---
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <img src="/images/2024/12/lightjuice-logo-bulb-small.webp" alt="" width="36" height="36" />
+      <span>LightJuice<em>Web design · Bicester</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {links.map((link) => (
+        <a href={link.href} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a class="btn btn--sm" href="/contact/">Get a quote</a>
+    </nav>
+
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <nav aria-label="Mobile">
+      {links.map((link) => (
+        <a href={link.href} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a class="btn" href="/contact/">Get a quote</a>
+    </nav>
+  </div>
+</header>

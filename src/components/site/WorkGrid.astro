@@ -1,0 +1,57 @@
+---
+const projects = [
+  {
+    name: 'Cahoots Coffee Company',
+    tag: 'Subscription shop',
+    image: '/images/2026/10/lightjuice-web-design-cahoots-coffee-co.webp',
+    alt: 'Cahoots Coffee Company website',
+    width: 263,
+    height: 300,
+    text: 'New hosting, new design, and custom WooCommerce code to handle weekly roasting quantities and complex delivery schedules.',
+  },
+  {
+    name: "Krissy's Ear Clinic",
+    tag: 'Bicester & Brackley',
+    image: '/images/2025/06/lightjuice-web-design-krissy-ear-clinic.webp',
+    alt: "Krissy's Ear Clinic website",
+    width: 263,
+    height: 300,
+    text: 'A fresh layout and clearer service pages for two established clinics, plus search and Google Maps work to bring in new clients.',
+  },
+  {
+    name: 'NKP Denture Repairs',
+    tag: 'Near Banbury',
+    image: '/images/2026/10/lightjuice-web-design-nkp-denture-repairs-263x300.webp',
+    alt: 'NKP Denture Repairs website',
+    width: 263,
+    height: 300,
+    text: 'First website for a workshop that ran on word of mouth: layout, domain, hosting, content and a Google Business presence.',
+  },
+  {
+    name: 'The Retrospectors',
+    tag: 'Podcast',
+    image: '/images/2025/01/lightjuice-portfolio-retrospectors-01.webp',
+    alt: 'The Retrospectors website',
+    width: 300,
+    height: 231,
+    text: 'A dense graphic design turned into a fluid, screen-size-proof layout, with a custom plugin pulling in new episodes.',
+  },
+];
+---
+
+<div class="work">
+  {
+    projects.map((project) => (
+      <article class="work-item">
+        <figure>
+          <img src={project.image} alt={project.alt} width={project.width} height={project.height} loading="lazy" />
+        </figure>
+        <div class="work-meta">
+          <h3>{project.name}</h3>
+          <span class="tag">{project.tag}</span>
+        </div>
+        <p>{project.text}</p>
+      </article>
+    ))
+  }
+</div>

@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/pages/privacy-policy.html?raw';
+
+const title = "Privacy Policy - LightJuice";
+const description = "This privacy notice tells you what to expect us to do with your personal information.";
+const bodyClass = "wp-singular page-template-default page page-id-945 wp-custom-logo wp-embed-responsive wp-theme-astra wp-child-theme-lightjuice ast-desktop ast-page-builder-template ast-no-sidebar astra-4.14.4 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-hfb-header ast-full-width-primary-header ast-full-width-layout ast-normal-title-enabled astra-addon-4.13.14";
+---
+<Layout title={title} description={description} bodyClass={bodyClass} ogType="website">
+  <Fragment set:html={content} />
+</Layout>

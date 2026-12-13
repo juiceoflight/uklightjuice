@@ -1,0 +1,52 @@
+---
+import Site from './Site.astro';
+import ContactCta from '../components/site/ContactCta.astro';
+import { postBody } from '../lib/post-body';
+
+interface Props {
+  title: string;
+  description: string;
+  image: string;
+  category?: string;
+  html: string;
+}
+
+const { title, description, image, category = 'WordPress', html } = Astro.props;
+const body = postBody(html);
+---
+
+<Site title={`${title} - LightJuice`} description={description} active="blog" ogImage={image}>
+  <article class="post">
+    <div class="wrap">
+      <header class="post-head">
+        <p class="eyebrow">Journal</p>
+        <h1>{title}</h1>
+        <p class="lede">{description}</p>
+        <p class="post-meta">
+          <span class="tag">{category}</span>
+          <span>Ian Baker · Bicester</span>
+        </p>
+      </header>
+
+      <figure class="post-cover">
+        <img src={image} alt="" width="1200" height="545" />
+      </figure>
+
+      <div class="prose" set:html={body}></div>
+
+      <div class="post-foot">
+        <a href="/blogs/">← All posts</a>
+        <a href="/contact/">Ask about your project →</a>
+      </div>
+    </div>
+  </article>
+
+  <ContactCta
+    eyebrow="Talk it through"
+    heading="Got a website problem worth solving?"
+    lede="Tell me what you are trying to fix and I'll say honestly what is worth doing. No jargon, no obligation."
+    need={false}
+    messageLabel="What are you trying to fix?"
+    messagePlaceholder="The site is slow, hard to update, not bringing in enquiries…"
+  />
+</Site>

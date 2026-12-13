@@ -1,0 +1,25 @@
+{
+  "name": "lightjuice-local",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && cf deploy --prebuilt",
+    "deploy:dry-run": "npm run build && cf deploy --prebuilt --dry-run",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
+  }
+}

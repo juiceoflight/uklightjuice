@@ -1,0 +1,135 @@
+---
+import fontsCss from '../styles/fonts.css?url';
+import siteCss from '../styles/site.css?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/site/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  pageCss?: string;
+  bodyClass?: string;
+  ogType?: string;
+}
+
+const {
+  title,
+  description = '',
+  pageCss,
+  bodyClass = '',
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/images/2024/12/lightjuice-bulb-web-design-wide.webp', Astro.site).href;
+const siteName = 'LightJuice Web Design';
+---
+<!DOCTYPE html>
+<html lang="en-GB" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="793" />
+    <meta property="og:image:alt" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:creator" content="@lightjuice" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="profile" href="https://gmpg.org/xfn/11" />
+    <link rel="icon" href="/icons/lightjuice-bulb-rainbow.-icon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/lightjuice-bulb-rainbow.-icon.png" />
+    <link rel="stylesheet" href={fontsCss} />
+    <link rel="stylesheet" href={siteCss} />
+    {pageCss && <link rel="stylesheet" href={pageCss} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+    <div class="hfeed site" id="page">
+      <Header />
+      <slot />
+      <Footer />
+    </div>
+
+    <script is:inline>
+      (function () {
+        var mq = window.matchMedia('(max-width:880.98px)');
+        function apply(isMobile) {
+          var b = document.body.classList;
+          if (isMobile) {
+            b.add('ast-header-break-point');
+            b.remove('ast-desktop');
+          } else {
+            b.remove('ast-header-break-point');
+            b.add('ast-desktop');
+          }
+        }
+        apply(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function (e) { apply(e.matches); });
+        } else if (mq.addListener) {
+          mq.addListener(function (e) { apply(e.matches); });
+        }
+      })();
+    </script>
+
+    <script is:inline>
+      (function () {
+        function closeMenus() {
+          document.querySelectorAll('.wp-block-navigation__responsive-container.is-menu-open').forEach(function (c) {
+            c.classList.remove('is-menu-open', 'has-modal-open');
+          });
+          document.documentElement.classList.remove('has-modal-open');
+        }
+
+        document.querySelectorAll('.wp-block-navigation__responsive-container-open').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nav = btn.closest('nav');
+            if (!nav) return;
+            var c = nav.querySelector('.wp-block-navigation__responsive-container');
+            if (c) {
+              c.classList.add('is-menu-open', 'has-modal-open');
+              document.documentElement.classList.add('has-modal-open');
+            }
+          });
+        });
+
+        document.querySelectorAll('.wp-block-navigation-overlay-close').forEach(function (btn) {
+          btn.addEventListener('click', closeMenus);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeMenus();
+        });
+
+        // Mark the current menu item, as WordPress did server-side.
+        var current = location.pathname.replace(/\/+$/, '/');
+        document.querySelectorAll('.wp-block-navigation a.wp-block-navigation-item__content').forEach(function (a) {
+          try {
+            var url = new URL(a.getAttribute('href'), location.origin);
+            if (url.pathname.replace(/\/+$/, '/') === current) {
+              a.setAttribute('aria-current', 'page');
+              var li = a.closest('li');
+              if (li) li.classList.add('current-menu-item');
+            }
+          } catch (err) {}
+        });
+      })();
+    </script>
+
+    <CookieConsent />
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<div id="content" class="site-content">
+		<div class="ast-container">
+							<div class="astra-advanced-hook-1075 ">
+				
+<div class="wp-block-cover has-parallax" style="border-style:none;border-width:0px;border-top-left-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;border-bottom-right-radius:0px;margin-top:0px;margin-bottom:0px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px"><span aria-hidden="true" class="wp-block-cover__background has-palette-3-background-color has-background-dim"></span><div aria-label="Website testing" class="wp-block-cover__image-background wp-image-1461 has-parallax" role="img" style="background-position:50% 50%;background-image:url(/images/2026/01/web-design-testing.webp);"></div><div class="wp-block-cover__inner-container is-layout-constrained wp-container-core-cover-is-layout-36ddbadb wp-block-cover-is-layout-constrained"><h1 style="font-size:1.7rem;line-height:1.2;padding-top:2rem;padding-bottom:2rem;padding-left:2rem;padding-right:2rem" class="has-link-color blog-title-overlay wp-elements-1 wp-block-post-title has-text-color has-ast-global-color-5-color has-text-align-center">Testing new code in WordPress.</h1></div></div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-73d6e57b default uagb-is-root-container"><div style="margin-bottom:2em;margin-top:1em" class="entry-content wp-block-post-content is-layout-flow wp-block-post-content-is-layout-flow">
+<p class="wp-block-paragraph">Before you hit &#8220;copy-paste&#8221; on that sleek new AI-generated snippet, remember that professional developers spend about 30% of their time writing code and 70% testing it. If you&#8217;re a &#8220;vibe coder,&#8221; you need to flip that ratio even further to ensure your site doesn&#8217;t crash the moment a real user interacts with it.</p>
+
+
+
+<p class="wp-block-paragraph">Use this checklist to audit and validate your AI-generated WordPress features before they go live.</p>
+
+
+
+<h3 class="wp-block-heading">Phase 1: The Safety First Audit</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Staging Environment:</strong> Never, ever test code on your live site. Use a staging site (offered by most hosts) or a local tool like <strong>LocalWP</strong>.</li>
+
+
+
+<li><strong>Conflict Check:</strong> Deactivate other plugins one by one to see if your new AI code still works. AI often writes code that clashes with popular plugins like WooCommerce or Yoast SEO.</li>
+
+
+
+<li><strong>PHP Version Match:</strong> Ensure the AI isn&#8217;t using deprecated functions. If your server runs PHP 8.2 and the AI gives you PHP 7.4 syntax, you&#8217;ll get a fatal error.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Phase 2: Functionality &amp; Edge Cases</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The &#8220;Empty State&#8221; Test:</strong> What happens if the feature has no data? If it’s a &#8220;Recent Posts&#8221; widget, does it break if there are zero posts?</li>
+
+
+
+<li><strong>Input Torture:</strong> If the code involves a form, try submitting symbols (!@#$%^&amp;*), extremely long strings, or leaving fields blank. AI often forgets to include <strong>Sanitization</strong> (cleaning input) and <strong>Validation</strong> (checking if input is correct).</li>
+
+
+
+<li><strong>User Roles:</strong> Log in as a &#8220;Subscriber&#8221; or &#8220;Editor.&#8221; Does the code still work? Or worse, does it give a low-level user access to admin-only features?</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Phase 3: The WordPress Technical Standards</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Sanitization and Escaping:</strong> Check the code for functions like <code>sanitize_text_field()</code> on inputs and <code>esc_html()</code> on outputs. If these are missing, your site is vulnerable to XSS attacks.</li>
+
+
+
+<li><strong>Prefixing:</strong> Ensure all custom functions start with a unique prefix (e.g., <code>my_custom_feature_</code>). If the AI names a function <code>get_data()</code>, it will likely crash your site by conflicting with another plugin.</li>
+
+
+
+<li><strong>Hooks and Filters:</strong> Did the AI use the correct &#8220;action hook&#8221;? Adding a script to <code>wp_head</code> instead of enqueuing it via <code>wp_enqueue_scripts</code> can slow down your site or break your theme&#8217;s layout.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Phase 4: Performance &amp; UX</h3>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Mobile Responsiveness:</strong> AI-generated CSS is notoriously &#8220;static.&#8221; Test the feature on a smartphone to ensure elements don&#8217;t overlap or vanish.</li>
+
+
+
+<li><strong>Query Monitor:</strong> Install the <strong>Query Monitor</strong> plugin. Look for &#8220;Slow Queries&#8221; or &#8220;Duplicate Queries&#8221; caused by the new code. AI code can sometimes be incredibly &#8220;heavy,&#8221; making your server work 10x harder than necessary.</li>
+
+
+
+<li></li>
+</ul>
+</div></div>
+
+
+
+<div class="wp-block-uagb-container uagb-block-d7a622d3 alignfull uagb-is-root-container"><div class="uagb-container-inner-blocks-wrap">
+			<div class="wp-block-uagb-post-grid uagb-post-grid  uagb-post__image-position-top uagb-post__image-enabled uagb-block-c7e9ca86     uagb-post__items uagb-post__columns-3 is-grid uagb-post__columns-tablet-2 uagb-post__columns-mobile-1 uagb-post__equal-height" data-total="1" style="">
+
+												<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/squarespace-accessibility/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2026/10/lightjuice-squarespace-accessibility-1024x512.webp" class="attachment-large size-large" alt="Illustration showing accessibility issues on squarespace" decoding="async" fetchpriority="high" srcset="/images/2026/10/lightjuice-squarespace-accessibility-1024x512.webp 1024w, /images/2026/10/lightjuice-squarespace-accessibility-300x150.webp 300w, /images/2026/10/lightjuice-squarespace-accessibility-768x384.webp 768w, /images/2026/10/lightjuice-squarespace-accessibility.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/squarespace-accessibility/" target="_self" rel="bookmark noopener noreferrer">Squarespace accessibility</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>Squarespace missing labels on product pages Recently I was asked to ensure that aa existing...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/squarespace-accessibility/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/how-to-optimise-a-woocommerce-shop-on-a-wordpress-website/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2026/10/lightjuice-web-design-ecom-1024x512.webp" class="attachment-large size-large" alt="The importance of optimising e-commerce on websites" decoding="async" srcset="/images/2026/10/lightjuice-web-design-ecom-1024x512.webp 1024w, /images/2026/10/lightjuice-web-design-ecom-300x150.webp 300w, /images/2026/10/lightjuice-web-design-ecom-768x384.webp 768w, /images/2026/10/lightjuice-web-design-ecom.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/how-to-optimise-a-woocommerce-shop-on-a-wordpress-website/" target="_self" rel="bookmark noopener noreferrer">How to Optimise a WooCommerce Shop on a WordPress Website</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>A successful online shop A successful WooCommerce shop is about far more than simply adding...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/how-to-optimise-a-woocommerce-shop-on-a-wordpress-website/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/vibe-coding-when-ai-generated-wordpress-features-go-wrong/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2026/01/web-design-vibe-coding-1024x512.webp" class="attachment-large size-large" alt="Vibe coding" decoding="async" srcset="/images/2026/01/web-design-vibe-coding-1024x512.webp 1024w, /images/2026/01/web-design-vibe-coding-300x150.webp 300w, /images/2026/01/web-design-vibe-coding-768x384.webp 768w, /images/2026/01/web-design-vibe-coding.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/vibe-coding-when-ai-generated-wordpress-features-go-wrong/" target="_self" rel="bookmark noopener noreferrer">&#8220;Vibe Coding&#8221;: When AI-Generated WordPress Features Go Wrong</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>We are living in the era of the &#8220;Vibe Coder.&#8221; Thanks to LLMs, anyone can...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/vibe-coding-when-ai-generated-wordpress-features-go-wrong/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/the-php-spaghetti-trap-why-wordpress-templates-feel-like-a-step-backward/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2026/01/web-design-spaghetti-1024x512.webp" class="attachment-large size-large" alt="Wordpress template style" decoding="async" srcset="/images/2026/01/web-design-spaghetti-1024x512.webp 1024w, /images/2026/01/web-design-spaghetti-300x150.webp 300w, /images/2026/01/web-design-spaghetti-768x384.webp 768w, /images/2026/01/web-design-spaghetti.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/the-php-spaghetti-trap-why-wordpress-templates-feel-like-a-step-backward/" target="_self" rel="bookmark noopener noreferrer">The PHP Spaghetti Trap: Why WordPress Templates Feel Like a Step Backward</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>I have recently been altering some features in Woocommerce Subscriptions that required diving into some...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/the-php-spaghetti-trap-why-wordpress-templates-feel-like-a-step-backward/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/how-to-add-code-to-woocommerce-subscriptions-template/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2025/11/lightjuice-woocommerce-subscription-hooks-1024x512.webp" class="attachment-large size-large" alt="" decoding="async" srcset="/images/2025/11/lightjuice-woocommerce-subscription-hooks-1024x512.webp 1024w, /images/2025/11/lightjuice-woocommerce-subscription-hooks-300x150.webp 300w, /images/2025/11/lightjuice-woocommerce-subscription-hooks-768x384.webp 768w, /images/2025/11/lightjuice-woocommerce-subscription-hooks.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/how-to-add-code-to-woocommerce-subscriptions-template/" target="_self" rel="bookmark noopener noreferrer">How to add code to Woocommerce Subscriptions template</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>I wish the Woocommerce Subscriptions plugin would provide comprehensive details on how to amend the...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/how-to-add-code-to-woocommerce-subscriptions-template/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+																<article class="uagb-post__inner-wrap">								<div class='uagb-post__image'>
+									<a href="/why-use-wordpress/" target="_self" rel="bookmark noopener noreferrer" class='uagb-image-ratio-inherit'><img width="1024" height="512" src="/images/2025/04/web-design-1024x512.webp" class="attachment-large size-large" alt="Wordpress advantages" decoding="async" srcset="/images/2025/04/web-design-1024x512.webp 1024w, /images/2025/04/web-design-300x150.webp 300w, /images/2025/04/web-design-768x384.webp 768w, /images/2025/04/web-design.webp 1200w" sizes="(max-width: 1024px) 100vw, 1024px" />					</a>
+							</div>
+						<h4 class="uagb-post__title uagb-post__text">
+				<a href="/why-use-wordpress/" target="_self" rel="bookmark noopener noreferrer">Why use WordPress?</a>
+			</h4>
+						<div class='uagb-post__text uagb-post-grid-byline'>
+							</div>
+							<div class='uagb-post__text uagb-post__excerpt'>
+					<p>WordPress is a popular platform for building websites allowing people without technical skills to edit...				</div>
+						<div class="uagb-post__text uagb-post__cta wp-block-button">
+				<a class="wp-block-button__link uagb-text-link" style="" href="/why-use-wordpress/" target="_self" rel="bookmark noopener noreferrer">Read More</a>
+			</div>
+			
+									</article>
+											</div>
+			</div></div>
+					</div>
+					</div> <!-- ast-container -->
+	</div><!-- #content -->

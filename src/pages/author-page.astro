@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/pages/author-page.html?raw';
+import pageCss from '../styles/pages/author-page.css?url';
+
+const title = "Ian Baker - LightJuice";
+const description = "Experienced IT and web manager and full stack developer with a track record of implementing successful solutions for complex commercial requirements.";
+const bodyClass = "wp-singular page-template-default page page-id-13 wp-custom-logo wp-embed-responsive wp-theme-astra wp-child-theme-lightjuice ast-desktop ast-plain-container ast-no-sidebar astra-4.14.4 ast-single-post ast-replace-site-logo-transparent ast-inherit-site-logo-transparent ast-hfb-header ast-full-width-primary-header ast-full-width-layout astra-addon-4.13.14";
+---
+<Layout title={title} description={description} bodyClass={bodyClass} pageCss={pageCss} ogType="website">
+  <Fragment set:html={content} />
+</Layout>

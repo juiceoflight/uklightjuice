@@ -1,0 +1,376 @@
+---
+// Google tag (GT-KFHGZSQR) plus the cookie consent banner.
+//
+// Privacy approach: no request is made to Google unless the visitor opts in.
+// The googletagmanager.com script is only inserted after analytics consent, so
+// a visitor who chooses "Reject non-essential" sends nothing to Google at all.
+// Withdrawing consent removes the tag, clears the _ga cookies and reloads the
+// page so no subsequent hit can be queued.
+const GA_TAG_ID = 'GT-KFHGZSQR';
+const CONSENT_KEY = 'lj-cookie-consent-v1';
+const cookiePolicy = '/cookie-policy/';
+---
+
+<section id="ljcc" class="ljcc" aria-labelledby="ljcc-title" hidden>
+  <div class="ljcc__card">
+    <h2 class="ljcc__title" id="ljcc-title">Your privacy</h2>
+    <p class="ljcc__lede">
+      This site uses essential cookies to work. With your permission it would also use Google
+      Analytics to understand which pages are useful. Analytics is off until you switch it on, and
+      nothing is sent to Google while it is off.
+      <a href={cookiePolicy}>Read the cookie policy</a>.
+    </p>
+
+    <ul class="ljcc__options">
+      <li>
+        <label class="ljcc__option is-locked">
+          <input type="checkbox" checked disabled />
+          <span>
+            <strong>Essential</strong>
+            <em>Needed for the site and the contact form. Always on.</em>
+          </span>
+        </label>
+      </li>
+      <li>
+        <label class="ljcc__option">
+          <input type="checkbox" id="ljcc-analytics" />
+          <span>
+            <strong>Analytics</strong>
+            <em>Google Analytics — anonymous page and visit statistics. No advertising or profiling.</em>
+          </span>
+        </label>
+      </li>
+    </ul>
+
+    <div class="ljcc__actions">
+      <button type="button" class="ljcc__btn ljcc__btn--primary" data-ljcc="accept-all">Accept all</button>
+      <button type="button" class="ljcc__btn" data-ljcc="reject">Reject non-essential</button>
+      <button type="button" class="ljcc__btn" data-ljcc="save">Save choices</button>
+    </div>
+  </div>
+</section>
+
+<button type="button" class="ljcc-open" data-ljcc="open" hidden>Cookie settings</button>
+
+<script is:inline define:vars={{ GA_TAG_ID, CONSENT_KEY }}>
+  (function () {
+    var KEY = CONSENT_KEY;
+    var TAG_ID = GA_TAG_ID;
+    var banner = document.getElementById('ljcc');
+    var toggle = document.getElementById('ljcc-analytics');
+    var reopen = document.querySelector('[data-ljcc="open"]');
+    if (!banner || !toggle) return;
+
+    var tagLoaded = false;
+    var TAG_SRC = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(TAG_ID);
+    var DENIED = {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+    };
+
+    function stored() {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        if (!raw) return null;
+        var value = JSON.parse(raw);
+        if (!value || typeof value.analytics !== 'boolean') return null;
+        return value;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function persist(analytics) {
+      var value = { analytics: !!analytics, updated: new Date().toISOString() };
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(value));
+      } catch (error) {
+        /* storage blocked: consent falls back to this page view only */
+      }
+      return value;
+    }
+
+    function clearAnalyticsCookies() {
+      var host = location.hostname;
+      var parts = document.cookie ? document.cookie.split(';') : [];
+      for (var i = 0; i < parts.length; i++) {
+        var name = parts[i].split('=')[0].replace(/^\s+|\s+$/g, '');
+        if (!name || !/^_g(a|id|at|cl)/.test(name)) continue;
+        var expiry = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = name + expiry;
+        document.cookie = name + expiry + '; domain=' + host;
+        document.cookie = name + expiry + '; domain=.' + host;
+      }
+    }
+
+    function loadTag() {
+      if (tagLoaded) return;
+      tagLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', TAG_ID);
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = TAG_SRC;
+      script.setAttribute('data-ljcc-tag', '');
+      document.head.appendChild(script);
+    }
+
+    function stopTag() {
+      var script = document.querySelector('script[data-ljcc-tag]');
+      if (!script) return false;
+      if (typeof window.gtag === 'function') window.gtag('consent', 'update', DENIED);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      tagLoaded = false;
+      return true;
+    }
+
+    function show() {
+      banner.hidden = false;
+      document.documentElement.classList.add('ljcc-open');
+      if (reopen) reopen.hidden = true;
+    }
+
+    function hide() {
+      banner.hidden = true;
+      document.documentElement.classList.remove('ljcc-open');
+      if (reopen) reopen.hidden = false;
+    }
+
+    function apply(consent) {
+      if (consent.analytics) {
+        toggle.checked = true;
+        loadTag();
+        hide();
+        return;
+      }
+
+      toggle.checked = false;
+      var wasLoaded = stopTag();
+      clearAnalyticsCookies();
+      if (wasLoaded) {
+        // Reload without the tag so nothing already queued can still be sent.
+        location.reload();
+        return;
+      }
+      hide();
+    }
+
+    banner.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      var button = target.closest('[data-ljcc]');
+      if (!button) return;
+      var action = button.getAttribute('data-ljcc');
+      if (action === 'accept-all') apply(persist(true));
+      else if (action === 'reject') apply(persist(false));
+      else if (action === 'save') apply(persist(toggle.checked));
+    });
+
+    if (reopen) {
+      reopen.addEventListener('click', function () {
+        var current = stored();
+        toggle.checked = !!(current && current.analytics);
+        show();
+      });
+    }
+
+    var saved = stored();
+    if (saved) apply(saved);
+    else show();
+  })();
+</script>
+
+<style is:global>
+  .ljcc {
+    position: fixed;
+    z-index: 2147483000;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    padding: 16px clamp(12px, 3vw, 24px) calc(16px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    color: #16180f;
+    font-family: Karla, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ljcc[hidden],
+  .ljcc-open[hidden] {
+    display: none !important;
+  }
+
+  .ljcc__card {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    padding: 20px 22px;
+    border: 1px solid #d9d5c4;
+    border-radius: 14px;
+    background: #fffef8;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);
+  }
+
+  .ljcc__title {
+    margin: 0 0 8px;
+    font-family: Rubik, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.25;
+    color: #16180f;
+  }
+
+  .ljcc__lede {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #40453a;
+  }
+
+  .ljcc__lede a {
+    color: #16281c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ljcc__options {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .ljcc__option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 1px solid #e3e0d2;
+    border-radius: 10px;
+    background: #fdfcf6;
+    cursor: pointer;
+  }
+
+  .ljcc__option.is-locked {
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  .ljcc__option input {
+    margin: 3px 0 0;
+    width: 16px;
+    height: 16px;
+    accent-color: #16281c;
+    flex: none;
+  }
+
+  .ljcc__option strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ljcc__option em {
+    display: block;
+    font-size: 13px;
+    font-style: normal;
+    color: #565a4a;
+  }
+
+  .ljcc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ljcc__btn {
+    appearance: none;
+    padding: 9px 16px;
+    border: 1px solid #cfcbb8;
+    border-radius: 999px;
+    background: #fff;
+    color: #16180f;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ljcc__btn:hover,
+  .ljcc__btn:focus-visible {
+    border-color: #16281c;
+    background: #f3f1e4;
+  }
+
+  .ljcc__btn--primary {
+    border-color: #16281c;
+    background: #16281c;
+    color: #f7f8ec;
+  }
+
+  .ljcc__btn--primary:hover,
+  .ljcc__btn--primary:focus-visible {
+    background: #22392a;
+    border-color: #22392a;
+    color: #fff;
+  }
+
+  .ljcc-open {
+    position: fixed;
+    z-index: 2147482000;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    appearance: none;
+    padding: 7px 12px;
+    border: 1px solid #d9d5c4;
+    border-radius: 999px;
+    background: #fffef8;
+    color: #16180f;
+    font-family: Karla, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.5);
+  }
+
+  .ljcc-open:hover,
+  .ljcc-open:focus-visible {
+    border-color: #16281c;
+  }
+
+  /* Keep the banner clear of the fixed mobile call bar. */
+  html.ljcc-open .mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 700px) {
+    .ljcc__card {
+      padding: 16px 16px 14px;
+      border-radius: 12px;
+    }
+
+    .ljcc__actions .ljcc__btn {
+      flex: 1 1 100%;
+    }
+
+    .ljcc-open {
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+import Post from '../layouts/Post.astro';
+import content from '../content/pages/testing-new-code-in-wordpress.html?raw';
+
+const title = 'Testing new code in WordPress';
+const description =
+  'AI-generated snippets need testing, not faith. Why the seventy percent of development time spent testing still matters.';
+const image = '/images/2026/01/web-design-testing.webp';
+---
+
+<Post title={title} description={description} image={image} category="WordPress" html={content} />

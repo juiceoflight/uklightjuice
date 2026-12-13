@@ -1,0 +1,40 @@
+---
+interface Point {
+  title: string;
+  note: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  text: string;
+  points: Point[];
+  cta?: { label: string; href: string };
+}
+
+const { eyebrow = 'Why local', heading, text, points, cta } = Astro.props;
+---
+
+<section class="band">
+  <div class="wrap band-grid">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 style="margin-top:18px">{heading}</h2>
+      <p>{text}</p>
+      {cta && (
+        <a class="btn btn--ghost" href={cta.href}>
+          {cta.label} <span class="arrow">→</span>
+        </a>
+      )}
+    </div>
+
+    <ul class="points">
+      {points.map((point) => (
+        <li>
+          <span class="plus">+</span>
+          <span><b>{point.title}</b><span class="note">{point.note}</span></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

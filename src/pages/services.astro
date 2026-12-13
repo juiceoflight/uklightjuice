@@ -1,0 +1,159 @@
+---
+import Site from '../layouts/Site.astro';
+import LocalBand from '../components/site/LocalBand.astro';
+import ContactCta from '../components/site/ContactCta.astro';
+
+const title = 'Website Design & Development Services - LightJuice';
+const description =
+  'WordPress design, development, e-commerce, performance and technical SEO for small businesses around Bicester — designed, built and maintained by Ian Baker.';
+---
+
+<Site title={title} description={description} active="services">
+  <section class="wrap page-hero">
+    <p class="eyebrow">Services</p>
+    <h1>A website that pulls its weight — designed, built and maintained in Bicester.</h1>
+    <p class="lede">
+      With 25+ years in web design and development, I provide WordPress services focused on performance, scalability and
+      search visibility. Everything below is one person's work, not a package sold by a call centre.
+    </p>
+  </section>
+
+  <section class="wrap sec--tight">
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Creative design</h3>
+        <p>Starting from scratch, rebranding or improving what you have — a hands-on, personal design approach to every project.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Technical expertise</h3>
+        <p>Flexible, scalable sites that are easy to manage and built to grow. Speed, shops and custom functionality.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Search engines</h3>
+        <p>They crawl your code, structure and speed as well as your words. A beautiful site only works if people can find it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head">
+      <p class="eyebrow">What's involved</p>
+      <h2>Website design &amp; digital support for your business.</h2>
+      <p class="lede">
+        Every business is different, so we start by understanding what you do, who your customers are, and what you want
+        the website to achieve.
+      </p>
+    </div>
+
+    <div class="rows">
+      <article class="row">
+        <span class="num">01</span>
+        <h3>A website built around your business</h3>
+        <div>
+          <p>
+            Whether you want more enquiries, online sales, bookings or simply a professional presence, the site is
+            shaped around those goals — not around a template.
+          </p>
+          <p>We'll define clear objectives, identify the features that matter, and structure the site so it can grow with you.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="num">02</span>
+        <h3>Choosing the right domain name</h3>
+        <div>
+          <p>
+            Your domain is your online address and one of the first things customers notice. I'll advise on something
+            professional, memorable and easy to spell, check availability, register or transfer it, and keep your brand
+            protected.
+          </p>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="num">03</span>
+        <h3>Reliable hosting &amp; professional email</h3>
+        <div>
+          <p>
+            Fast, secure hosting, SSL certificates and proper business email addresses — set up on your computer,
+            tablet and phone. Plus backups, monitoring and ongoing support, so the technical side stays someone else's
+            problem.
+          </p>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="num">04</span>
+        <h3>Bespoke website design</h3>
+        <div>
+          <p>
+            A site that reflects the quality and personality of your business, built to modern standards and designed
+            for mobile first. Clear navigation, fast pages and obvious next steps for visitors.
+          </p>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="num">05</span>
+        <h3>E-commerce that copes</h3>
+        <div>
+          <p>
+            Secure, user-friendly shops with intuitive browsing and an efficient checkout — including subscriptions and
+            unusual delivery schedules, where off-the-shelf plugins stop short.
+          </p>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="num">06</span>
+        <h3>Performance, SEO &amp; care</h3>
+        <div>
+          <p>
+            Clean, lightweight code, optimised assets and structured data from day one. Then updates, security and
+            monitoring afterwards, because a website is a service, not a one-off purchase.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="sec-head">
+      <p class="eyebrow">Included as standard</p>
+      <h2>The things that shouldn't be extras.</h2>
+    </div>
+    <ul class="included">
+      <li>Custom design, not a recycled template</li>
+      <li>Mobile-friendly layouts</li>
+      <li>Fast-loading, lightweight pages</li>
+      <li>Easy navigation and clear calls to action</li>
+      <li>Search-engine-friendly structure</li>
+      <li>Schema markup and semantic HTML</li>
+      <li>Content guidance and support</li>
+      <li>Training so you can update it yourself</li>
+    </ul>
+  </section>
+
+  <LocalBand
+    eyebrow="Working locally"
+    heading="In Bicester, so meetings actually happen."
+    text="Same town, same timezone, same understanding of what your customers are looking for. It makes projects quicker and far less frustrating."
+    points={[
+      { title: 'Meet in person', note: 'See designs on a real screen, with real feedback.' },
+      { title: 'Faster decisions', note: 'No waiting overnight for a reply.' },
+      { title: 'Local search knowledge', note: 'Bicester, Brackley, Banbury and the villages.' },
+    ]}
+  />
+
+  <ContactCta
+    eyebrow="Next step"
+    heading="Not sure what you need? That's normal."
+    lede="Tell me what your business does and what's not working about the current site. I'll tell you honestly what's worth doing — and what isn't."
+    need={false}
+    messageLabel="What are you trying to fix?"
+    messagePlaceholder="The current site is slow, hard to update, not bringing in enquiries…"
+  />
+</Site>

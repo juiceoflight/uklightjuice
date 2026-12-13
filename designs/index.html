@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightJuice — design concept “Local &amp; Light”</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/2023/06/lightjuice-bulb-rainbow.-icon.png">
+<style>
+  @font-face { font-family: Karla; src: url(/fonts/karla-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Rubik; src: url(/fonts/rubik-500.woff2) format('woff2'); font-weight: 500 700; font-display: swap; }
+
+  :root {
+    --paper: #fbfaf6;
+    --ink: #16180f;
+    --ink-soft: #565a4a;
+    --line: #ded9c6;
+    --juice: #d8f35b;
+    --juice-deep: #b9d93c;
+    --forest: #16281c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #efece1;
+    color: var(--ink);
+    font-family: Karla, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 { font-family: Rubik, Arial, sans-serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .board { width: min(1560px, calc(100% - 48px)); margin-inline: auto; padding-block: 40px 80px; }
+
+  .board-head { display: grid; gap: 18px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  .board-head h1 { font-size: clamp(2rem, 3.4vw, 3.1rem); max-width: 26ch; }
+  .board-head .lede { max-width: 78ch; color: var(--ink-soft); font-size: 1.05rem; }
+  .tagline { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+  .tagline::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--juice-deep); }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* concept grid */
+  .concept { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+  .concept div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .concept h4 { font-size: 1rem; margin-bottom: 8px; }
+  .concept p { font-size: .9rem; color: var(--ink-soft); }
+
+  /* tokens */
+  .tokens { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sw { width: 108px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+  .sw i { display: block; height: 54px; }
+  .sw span { display: block; padding: 6px 8px; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .specimen h4 { margin-bottom: 10px; }
+  .specimen p.big { font-family: Rubik, Arial, sans-serif; font-size: 2rem; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 10px; }
+  .specimen p.small { font-size: .95rem; color: var(--ink-soft); max-width: 46ch; }
+
+  /* design sections */
+  .design { padding-top: 52px; }
+  .design-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+  .design-head h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .design-head .num { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .open { font-family: Rubik, Arial, sans-serif; font-size: .86rem; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; text-decoration: none; background: var(--paper); }
+  .open:hover { background: var(--juice); border-color: var(--juice); }
+
+  .stage { display: grid; gap: 26px; }
+
+  .screen {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -44px rgba(22, 24, 15, .7);
+  }
+  .screen--desktop { aspect-ratio: 1440 / 900; }
+  .screen--desktop iframe {
+    width: 1440px;
+    height: 900px;
+    border: 0;
+    transform-origin: top left;
+    display: block;
+  }
+
+  .lower { display: grid; grid-template-columns: 414px 1fr; gap: 30px; align-items: start; }
+
+  .phone { position: relative; padding: 12px; background: #1a1b16; border-radius: 46px; box-shadow: 0 34px 60px -40px rgba(0,0,0,.75); }
+  .phone::before { content: ''; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 96px; height: 20px; background: #1a1b16; border-radius: 0 0 12px 12px; z-index: 2; }
+  .phone iframe { width: 390px; height: 844px; border: 0; border-radius: 34px; display: block; background: var(--paper); }
+  .phone-label { text-align: center; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+
+  .notes { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; }
+  .notes h3 { font-size: 1.05rem; margin-bottom: 12px; }
+  .notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .notes li { position: relative; padding-left: 22px; font-size: .93rem; color: var(--ink-soft); }
+  .notes li::before { content: ''; position: absolute; left: 0; top: .58em; width: 8px; height: 8px; border-radius: 50%; background: var(--juice); border: 1px solid var(--juice-deep); }
+  .notes li b { color: var(--ink); font-weight: 400; }
+
+  /* mapping table */
+  .map { margin-top: 56px; background: var(--forest); color: #f3f1e4; border-radius: 16px; padding: 34px clamp(22px, 3vw, 40px); }
+  .map h2 { font-size: clamp(1.4rem, 2vw, 1.9rem); margin-bottom: 8px; }
+  .map p { color: #b9bfa9; max-width: 70ch; font-size: .95rem; }
+  .map table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: .9rem; }
+  .map th, .map td { text-align: left; padding: 11px 14px 11px 0; border-top: 1px solid rgba(243,241,228,.16); vertical-align: top; }
+  .map th { font-family: Rubik, Arial, sans-serif; font-weight: 500; color: #f3f1e4; }
+  .map td { color: #b9bfa9; }
+
+  .foot-note { margin-top: 28px; font-size: .82rem; color: var(--ink-soft); }
+
+  @media (max-width: 1200px) {
+    .concept { grid-template-columns: 1fr; }
+    .tokens { grid-template-columns: 1fr; }
+    .lower { grid-template-columns: 1fr; }
+    .phone { justify-self: center; }
+  }
+
+  @media (max-width: 520px) {
+    .board { width: calc(100% - 24px); }
+    .phone { padding: 8px; border-radius: 36px; }
+    .phone iframe { width: 100%; height: 700px; border-radius: 28px; }
+    .notes { padding: 20px; }
+    .map table { font-size: .84rem; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="board-head">
+    <p class="tagline">LightJuice · design concept</p>
+    <h1>“Local &amp; Light” — a website that feels like a conversation in Bicester, not a template.</h1>
+    <p class="lede">Four page designs, drawn full-screen and for phones, built from the real content on lightjuice.co.uk. The emphasis is on 25 years of experience, proven expertise and genuine local knowledge — with a route to getting in touch on every single screen.</p>
+    <div class="meta">
+      <span>Home · Services · About · Contact</span>
+      <span>1440 desktop</span>
+      <span>390 phone</span>
+      <span>Live HTML, not a picture</span>
+    </div>
+  </header>
+
+  <section class="concept">
+    <div>
+      <h4>Light, unhurried, readable</h4>
+      <p>Warm off-white paper, near-black text, one lime accent used only where you want the eye to land. Generous spacing so a 25-year track record reads as confidence rather than noise.</p>
+    </div>
+    <div>
+      <h4>Local proof, not adjectives</h4>
+      <p>Real Bicester, Brackley and Banbury projects sit above the fold; a dark green band argues the local case in specifics — face-to-face, same timezone, local search knowledge.</p>
+    </div>
+    <div>
+      <h4>Contact within reach</h4>
+      <p>Phone number in the hero, a persistent quote button in the header, a full enquiry form on every page, and a fixed call / quote bar on mobile. No dead ends.</p>
+    </div>
+  </section>
+
+  <section class="tokens">
+    <div>
+      <h4>Palette</h4>
+      <div class="swatches">
+        <div class="sw"><i style="background:#fbfaf6"></i><span>Paper #FBFAF6</span></div>
+        <div class="sw"><i style="background:#f2f0e6"></i><span>Sand #F2F0E6</span></div>
+        <div class="sw"><i style="background:#16180f"></i><span>Ink #16180F</span></div>
+        <div class="sw"><i style="background:#16281c"></i><span>Forest #16281C</span></div>
+        <div class="sw"><i style="background:#d8f35b"></i><span>Juice #D8F35B</span></div>
+        <div class="sw"><i style="background:#e3e0d2"></i><span>Line #E3E0D2</span></div>
+      </div>
+    </div>
+    <div class="specimen">
+      <h4>Type</h4>
+      <p class="big">Websites for local businesses, built by someone you can actually meet.</p>
+      <p class="small">Rubik 500 for headlines and buttons, Karla 400 for reading. Both are already self-hosted on the site, so nothing new to load — sizes scale fluidly between 390px and 1440px.</p>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section class="design">
+    <div class="design-head">
+      <div>
+        <p class="num">01 — Home</p>
+        <h2 style="margin-top:6px">A full-screen introduction, then proof.</h2>
+      </div>
+      <a class="open" href="home.html" target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+    <div class="stage">
+      <div class="screen screen--desktop">
+        <iframe src="home.html" title="Home page, desktop" loading="lazy" data-fit="1440"></iframe>
+      </div>
+      <div class="lower">
+        <div>
+          <div class="phone"><iframe src="home.html" title="Home page, phone" loading="lazy"></iframe></div>
+          <p class="phone-label">390 × 844</p>
+        </div>
+        <div class="notes">
+          <h3>What's on the page</h3>
+          <ul>
+            <li><b>Hero fills the viewport</b> — one clear promise, “someone you can actually meet”, plus the phone number and a primary CTA.</li>
+            <li><b>25 years badge</b> sits inside the image collage so experience registers before any scrolling.</li>
+            <li><b>Six services</b> in light cards, numbered — scannable, no icon soup.</li>
+            <li><b>Recent local work</b> leads with Krissy's Ear Clinic (Bicester/Brackley) and NKP (near Banbury), not the biggest client.</li>
+            <li><b>Dark local band</b> breaks the page rhythm and makes the local argument in specifics.</li>
+            <li><b>Mobile:</b> headline drops to 2.05–2.7rem, collage becomes a compact three-up, and a fixed Call / Get a quote bar appears.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="design">
+    <div class="design-head">
+      <div>
+        <p class="num">02 — Services</p>
+        <h2 style="margin-top:6px">Expertise, laid out as a list you can skim.</h2>
+      </div>
+      <a class="open" href="services.html" target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+    <div class="stage">
+      <div class="screen screen--desktop">
+        <iframe src="services.html" title="Services page, desktop" loading="lazy" data-fit="1440"></iframe>
+      </div>
+      <div class="lower">
+        <div>
+          <div class="phone"><iframe src="services.html" title="Services page, phone" loading="lazy"></iframe></div>
+          <p class="phone-label">390 × 844</p>
+        </div>
+        <div class="notes">
+          <h3>What's on the page</h3>
+          <ul>
+            <li><b>Short, confident hero</b> — no stock photography, just the offer and the 25-year credential.</li>
+            <li><b>Three-card summary</b> of design, technical and search, from the existing services copy.</li>
+            <li><b>Numbered rows</b> replace long paragraphs: each service keeps its real wording but gains a label and breathing room.</li>
+            <li><b>“Included as standard”</b> closes the trust gap before the price conversation.</li>
+            <li><b>Mobile:</b> rows collapse to number + title + copy, and the included list becomes a single column.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="design">
+    <div class="design-head">
+      <div>
+        <p class="num">03 — About</p>
+        <h2 style="margin-top:6px">A person, a track record, a town.</h2>
+      </div>
+      <a class="open" href="about.html" target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+    <div class="stage">
+      <div class="screen screen--desktop">
+        <iframe src="about.html" title="About page, desktop" loading="lazy" data-fit="1440"></iframe>
+      </div>
+      <div class="lower">
+        <div>
+          <div class="phone"><iframe src="about.html" title="About page, phone" loading="lazy"></iframe></div>
+          <p class="phone-label">390 × 844</p>
+        </div>
+        <div class="notes">
+          <h3>What's on the page</h3>
+          <ul>
+            <li><b>Ian's name and face first</b> — freelance buyers want to know who they're dealing with.</li>
+            <li><b>Experience as a timeline</b> — LightJuice, Oxford Study Courses (the £5m turnover role), freelance work, and the hand-coding background.</li>
+            <li><b>Skills in five honest columns</b> — WordPress, technical, hosting, design, database, straight from the existing site.</li>
+            <li><b>Local band</b> repeats the face-to-face and local-SEO argument where it earns most credibility.</li>
+            <li><b>Mobile:</b> the portrait sits under the headline, the timeline stacks, skills go two-up.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="design">
+    <div class="design-head">
+      <div>
+        <p class="num">04 — Contact</p>
+        <h2 style="margin-top:6px">The shortest possible path to “hello”.</h2>
+      </div>
+      <a class="open" href="contact.html" target="_blank" rel="noopener">Open full size ↗</a>
+    </div>
+    <div class="stage">
+      <div class="screen screen--desktop">
+        <iframe src="contact.html" title="Contact page, desktop" loading="lazy" data-fit="1440"></iframe>
+      </div>
+      <div class="lower">
+        <div>
+          <div class="phone"><iframe src="contact.html" title="Contact page, phone" loading="lazy"></iframe></div>
+          <p class="phone-label">390 × 844</p>
+        </div>
+        <div class="notes">
+          <h3>What's on the page</h3>
+          <ul>
+            <li><b>Form on the left of the fold at 1440px</b>, contact details and a three-step “what happens next” beside it.</li>
+            <li><b>Underline-only fields</b> keep the form light on a light page; labels stay visible and readable.</li>
+            <li><b>Areas strip</b> — Bicester, Brackley, Banbury, Buckingham, Oxford — quiet local proof without a map.</li>
+            <li><b>“Ring me, it's usually quicker”</b> band gives people who dislike forms an obvious alternative.</li>
+            <li><b>Mobile:</b> form stacks under the details, fields go full width, the fixed call bar is always available.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map">
+    <h2>How this maps onto the Astro site</h2>
+    <p>Everything here is plain HTML and CSS, built on the fonts and images already in the project. Porting it means writing new components rather than new content — the copy and photography come straight from the existing pages.</p>
+    <table>
+      <thead>
+        <tr><th>Design element</th><th>Astro component</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Header, drawer, mobile bar</td><td><code>Header.astro</code></td><td>Replaces the WordPress header markup; nav highlight uses <code>aria-current</code>.</td></tr>
+        <tr><td>Hero + image collage</td><td><code>Hero.astro</code></td><td>Takes eyebrow, headline, lede, phone, and image props.</td></tr>
+        <tr><td>Service cards, work grid, rows</td><td><code>Card.astro</code>, <code>WorkGrid.astro</code>, <code>ServiceRow.astro</code></td><td>Content from a small JS/TS data file rather than the HTML partials.</td></tr>
+        <tr><td>Dark local band</td><td><code>LocalBand.astro</code></td><td>Reusable on home, services and about.</td></tr>
+        <tr><td>Contact block</td><td><code>ContactCta.astro</code></td><td>Form posts to a Cloudflare Pages Function once the backend exists.</td></tr>
+        <tr><td>Footer</td><td><code>Footer.astro</code></td><td>Email, phone and location repeated — the footer is a real contact route.</td></tr>
+      </tbody>
+    </table>
+    <p class="foot-note" style="color:#b9bfa9">Placeholder content to confirm before launch: opening hours (Mon–Fri 9–6), the optional phone field, and the “what happens next” wording. No testimonials were invented — add real ones when you have permission.</p>
+  </section>
+
+  <p class="foot-note">Design files: <code>designs/</code> — home.html, services.html, about.html, contact.html, styles.css. Open any page directly and resize the window to see the 390px mobile layout, or use the phone frames above.</p>
+
+</div>
+
+<script>
+  // Scale each 1440px-wide desktop iframe to fit its frame.
+  const fit = () => {
+    document.querySelectorAll('.screen--desktop').forEach((box) => {
+      const frame = box.querySelector('iframe');
+      if (!frame) return;
+      const scale = box.clientWidth / 1440;
+      frame.style.transform = 'scale(' + scale + ')';
+      frame.style.height = (box.clientHeight / scale) + 'px';
+    });
+  };
+  fit();
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

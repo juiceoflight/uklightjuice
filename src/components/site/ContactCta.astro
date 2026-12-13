@@ -1,0 +1,40 @@
+---
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  lede: string;
+  need?: boolean;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+}
+
+const {
+  eyebrow = 'Get in touch',
+  heading,
+  lede,
+  need = true,
+  messageLabel,
+  messagePlaceholder,
+} = Astro.props;
+---
+
+<section class="contact" id="enquiry">
+  <div class="wrap sec">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 style="margin-top:18px">{heading}</h2>
+        <p class="lede">{lede}</p>
+        <div class="contact-direct">
+          <a href="mailto:info@lightjuice.co.uk"><span class="k">Email</span><b>info@lightjuice.co.uk</b></a>
+          <a href="tel:07984204687"><span class="k">Phone</span><b>07984 204687</b></a>
+          <span><span class="k">Where</span><b style="font-weight:400">Bicester, Oxfordshire</b></span>
+        </div>
+      </div>
+
+      <ContactForm need={need} messageLabel={messageLabel} messagePlaceholder={messagePlaceholder} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+---
+import lightCss from '../styles/light.css?url';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import CookieConsent from '../components/site/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: 'work' | 'services' | 'about' | 'blog' | 'contact';
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  active,
+  ogImage = '/images/2024/12/lightjuice-bulb-web-design-wide.webp',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+---
+
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />}
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="LightJuice Web Design" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" href="/icons/lightjuice-bulb-rainbow.-icon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/lightjuice-bulb-rainbow.-icon.png" />
+    <link rel="stylesheet" href={lightCss} />
+  </head>
+  <body class="site-light">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <SiteHeader active={active} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    <div class="mobile-bar">
+      <a class="call" href="tel:07984204687">Call Ian</a>
+      <a class="msg" href="/contact/">Get a quote</a>
+    </div>
+
+    <script>
+      (function () {
+        var head = document.querySelector('.site-head');
+        var burger = document.querySelector('.burger');
+        var drawer = document.querySelector('.drawer');
+
+        function onScroll() {
+          if (head) head.classList.toggle('is-scrolled', window.scrollY > 8);
+        }
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        if (burger && drawer) {
+          var setOpen = function (open) {
+            drawer.classList.toggle('is-open', open);
+            document.body.classList.toggle('is-menu-open', open);
+            burger.setAttribute('aria-expanded', String(open));
+          };
+
+          burger.addEventListener('click', function () {
+            setOpen(!drawer.classList.contains('is-open'));
+          });
+
+          drawer.addEventListener('click', function (event) {
+            if (event.target instanceof Element && event.target.closest('a')) setOpen(false);
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') setOpen(false);
+          });
+        }
+      })();
+    </script>
+
+    <CookieConsent />
+  </body>
+</html>

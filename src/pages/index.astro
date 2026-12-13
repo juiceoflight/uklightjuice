@@ -1,0 +1,192 @@
+---
+import Site from '../layouts/Site.astro';
+import WorkGrid from '../components/site/WorkGrid.astro';
+import LocalBand from '../components/site/LocalBand.astro';
+import ContactCta from '../components/site/ContactCta.astro';
+
+const title = 'Bicester Web Designer & Developer - LightJuice';
+const description =
+  'Local freelance web design in Bicester, Oxfordshire. Custom, mobile-friendly WordPress websites built and looked after by one person — 25 years of experience. Call 07984 204687.';
+---
+
+<Site title={title} description={description} active="work">
+  <section class="wrap hero hero--full">
+    <div class="hero-copy">
+      <p class="eyebrow">Bicester · Oxfordshire · 25+ years</p>
+      <h1>Websites for local businesses, built by someone <span class="hl">you can actually meet</span>.</h1>
+      <p class="lede">
+        I'm Ian Baker. I design and build fast, search-friendly WordPress websites for small companies and individuals
+        around Bicester — with 25 years of experience and a kettle that's always on.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Start a conversation <span class="arrow">→</span></a>
+        <span class="or">or call <a href="tel:07984204687">07984 204687</a></span>
+      </div>
+      <div class="hero-facts">
+        <span><strong>25+ years</strong> designing &amp; coding</span>
+        <span><strong>Bicester based</strong> face-to-face</span>
+        <span><strong>WordPress</strong> design, build &amp; care</span>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <figure class="a">
+        <img src="/images/2025/07/ian-baker-profile-picture.webp" alt="" width="300" height="300" />
+      </figure>
+      <figure class="b">
+        <img
+          src="/images/2025/06/lightjuice-web-design-krissy-ear-clinic.webp"
+          alt=""
+          width="263"
+          height="300"
+        />
+      </figure>
+      <figure class="c">
+        <b>25</b>
+        <span>years of building websites that earn their keep</span>
+      </figure>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>WordPress</li>
+        <li>WooCommerce</li>
+        <li>Technical SEO</li>
+        <li>Speed &amp; Core Web Vitals</li>
+        <li>Hosting &amp; email</li>
+        <li>Local support</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="wrap sec">
+    <div class="sec-head">
+      <p class="eyebrow">What I do</p>
+      <h2>Design, build and look after the whole thing.</h2>
+      <p class="lede">
+        No hand-offs to a developer you'll never speak to, no page builders that fight you later. One person, start to
+        finish.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>WordPress development</h3>
+        <p>Custom-built, secure, scalable WordPress solutions tailored to how your business actually works.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>WordPress design</h3>
+        <p>Modern, conversion-focused design that fits your brand and makes life easy for your visitors.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Performance</h3>
+        <p>Speed improvements and technical clean-up that lift rankings and keep people reading.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Technical SEO</h3>
+        <p>Clean structure, schema markup and best practice — so search engines and AI can read you properly.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <h3>E-commerce</h3>
+        <p>Online stores with intuitive browsing and a checkout that doesn't lose the sale.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <h3>Ongoing care</h3>
+        <p>Updates, security hardening, backups and monitoring — with a real person on the end of the phone.</p>
+        <a class="go" href="/services/">More <span class="arrow">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="work">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2 style="margin-top:16px">Sites for people within a few miles.</h2>
+      </div>
+      <a class="btn btn--ghost" href="/contact/">Ask about your project <span class="arrow">→</span></a>
+    </div>
+
+    <WorkGrid />
+  </section>
+
+  <LocalBand
+    eyebrow="Why local"
+    heading="Around the corner, not another timezone."
+    text="Hiring locally isn't just convenient. We can sit down with a coffee, look at your site together and change things while you watch — and I understand what people in Bicester are actually searching for."
+    cta={{ label: 'More about working together', href: '/about/' }}
+    points={[
+      { title: 'Local market understanding', note: 'Bicester, Brackley, Banbury and the villages in between.' },
+      { title: 'Face-to-face meetings', note: 'Clearer feedback, fewer misread emails.' },
+      { title: 'Support that shows up', note: 'Last-minute changes and urgent fixes, handled quickly.' },
+      { title: 'Local SEO advantage', note: 'Optimised for the searches your neighbours actually make.' },
+    ]}
+  />
+
+  <section class="wrap sec">
+    <div class="feature">
+      <div class="feature-media">
+        <img src="/images/2025/07/ian-baker-profile-picture.webp" alt="Ian Baker, LightJuice" width="300" height="300" />
+      </div>
+      <div class="feature-copy">
+        <p class="eyebrow">Who you're working with</p>
+        <h2>25 years of design and code, in one pair of hands.</h2>
+        <p>
+          I've built and run websites for arts organisations, manufacturers, service businesses and a company turning
+          over £5 million a year — including a spell running the in-house web and back-office team.
+        </p>
+        <p>
+          These days I work with a handful of local businesses at a time, so you get the person who does the work, not
+          an account manager.
+        </p>
+        <p class="sig">Ian Baker<small>Designer &amp; developer, LightJuice</small></p>
+        <a class="btn btn--ghost" href="/about/">Read the full story <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="split-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 style="margin-top:16px">Three steps, no jargon.</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="n">Step 01</span>
+        <h3>A proper conversation</h3>
+        <p>We talk about your business, your customers and what the site needs to achieve. In person, on the phone, whichever suits.</p>
+      </article>
+      <article class="step">
+        <span class="n">Step 02</span>
+        <h3>Design that fits</h3>
+        <p>You see the design before anything is built, and we refine it together until it feels like your business.</p>
+      </article>
+      <article class="step">
+        <span class="n">Step 03</span>
+        <h3>Launch &amp; look after</h3>
+        <p>Build, test, go live — then updates, backups and support, so it keeps working long after launch day.</p>
+      </article>
+    </div>
+  </section>
+
+  <ContactCta
+    eyebrow="Get in touch"
+    heading="Tell me about your business."
+    lede="A short note is plenty. I'll reply within one working day, usually with a question or two and a rough idea of cost."
+  />
+</Site>
