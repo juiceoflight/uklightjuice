@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design in Banbury - LightJuice';
+const description =
+  'WordPress design, development and local SEO for Banbury businesses — market town shops, manufacturers and service firms along the M40.';
+
+const areas = [
+  { label: 'Bicester', href: '/web-design-bicester/' },
+  { label: 'Brackley', href: '/web-design-brackley/' },
+  { label: 'Buckingham', href: '/web-design-buckingham/' },
+  { label: 'Oxford', href: '/web-design-oxford/' },
+  { label: 'Bicester villages', href: '/web-design-bicester-villages/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Banbury"
+  county="Oxfordshire"
+  heading="Web design and development for Banbury businesses."
+  lede="Banbury is big enough to have real competition online and small enough that a well-built local site can still win. That is a good place for a business to be."
+  intro={[
+    'The town has a bit of everything: manufacturing and distribution along the M40, professional services in the centre, independent shops around the cross and the canal, and a steady supply of new housing on the edges. Each of those needs a different website, and none of them needs a site built for a company in London.',
+    'What they share is competition. Search for almost any trade or service in Banbury and you will find national lead-generation sites, directories and a couple of local firms doing it properly. The local firms that show up are rarely the cheapest — they are the ones with clear service pages, real photographs and a site that loads quickly.',
+  ]}
+  help={[
+    {
+      title: 'One clear page per service',
+      text: 'Rather than one long “services” page, each service gets its own page answering the questions a customer asks before they call: what is included, how long it takes, what it costs and who does the work. It is the single most effective change for a local firm competing on search.',
+    },
+    {
+      title: 'Local search that beats the directories',
+      text: 'Schema markup, consistent business details, a properly managed Google Business Profile and content that names the town and the surrounding villages. Unglamorous, and it is what decides whether you appear above the aggregators.',
+    },
+    {
+      title: 'For firms selling beyond Banbury',
+      text: 'If your customers are national, the site has to carry the credibility of a larger company without pretending to be one: case studies, specifications, delivery information and a named person to contact.',
+    },
+    {
+      title: 'Shops and showrooms with an online arm',
+      text: 'WooCommerce catalogues, click-and-collect and stock you can update yourself, for businesses that already have a physical presence and do not want to rebuild the whole operation around a website.',
+    },
+  ]}
+  band={{
+    eyebrow: 'Forty minutes up the M40',
+    heading: 'A market town deserves a local developer.',
+    text: 'Close enough for a site visit, a training session or a meeting that would otherwise become another email thread. Far enough that there is no agency layer between you and the work.',
+    points: [
+      { title: 'Meet where it suits', note: 'Your office, a café in town, or a screen share if that is quicker.' },
+      { title: 'Understanding the competition', note: 'I look at who else ranks for your services in Banbury before writing a line of code.' },
+      { title: 'Aftercare that answers', note: 'Updates, backups and small changes, with the same person on the end of the phone.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Tell me what is not working."
+  ctaLede="A short description of the business and the current site is enough. I'll come back with what I would change first, and what it would cost."
+/>

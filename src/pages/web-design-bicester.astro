@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design in Bicester - LightJuice';
+const description =
+  'Freelance web design and WordPress development in Bicester, Oxfordshire — local, face-to-face, and built around the searches your customers actually make.';
+
+const areas = [
+  { label: 'Brackley', href: '/web-design-brackley/' },
+  { label: 'Banbury', href: '/web-design-banbury/' },
+  { label: 'Buckingham', href: '/web-design-buckingham/' },
+  { label: 'Oxford', href: '/web-design-oxford/' },
+  { label: 'Bicester villages', href: '/web-design-bicester-villages/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Bicester"
+  county="Oxfordshire"
+  heading="Web design in Bicester, from someone who lives here."
+  lede="Bicester is home, not a pin on a map. I build and look after WordPress websites for shops, trades, clinics and service businesses across the town and the villages around it."
+  intro={[
+    'Bicester has changed quickly. New estates on every edge of town, a retail village that pulls coachloads of visitors, a growing cluster of engineering and tech firms near the old airfield, and a high street that has to work harder than it did ten years ago. A website that was fine in 2019 often reads like a leaflet nobody has picked up since.',
+    'The businesses that do well online here tend to answer three questions in the first screen: what do you do, who is it for, and how do I get hold of you. Everything else — the design, the words, the speed — exists to make those three answers easy to find on a phone, usually while someone is standing in a queue or sitting in a car park.',
+  ]}
+  help={[
+    {
+      title: 'Getting found for Bicester searches',
+      text: 'Searches like “web designer near me”, “emergency plumber Bicester” or “wedding venue Oxfordshire” are decided by how well your pages match the words people actually type, and by whether your Google Business Profile agrees with your site. That is fixable, and it is where most local sites are weakest.',
+    },
+    {
+      title: 'A site that works on a phone in the town centre',
+      text: 'Bicester shoppers are on mobile data, in a hurry, often between two shops. If the page takes four seconds to load or the phone number is buried in a footer, the enquiry goes to the next result. I build light pages with a visible, tappable next step.',
+    },
+    {
+      title: 'Bookings, enquiries and quotes',
+      text: 'Clinics, groomers, tutors, trades: the point of the site is a booked appointment or a completed enquiry form that arrives with enough detail to quote from. Not a bare “contact us” page that sends an email with no phone number in it.',
+    },
+    {
+      title: 'Rebuilding a site that has outgrown itself',
+      text: 'Plenty of local sites were built by a cousin, a template or a page builder that is now a liability. I will tell you honestly whether yours can be tidied up, whether a new theme is enough, or whether starting clean is cheaper than patching.',
+    },
+  ]}
+  band={{
+    eyebrow: 'Working locally',
+    heading: 'Ten minutes away, not a support ticket.',
+    text: 'I work from Bicester, so a meeting is a short drive rather than a video call with a stranger in another country. Changes can be made while you watch, and if something breaks on a Friday, you can ring me.',
+    points: [
+      { title: 'Face-to-face kick-offs', note: 'Sit down with a coffee, look at the current site together and agree what has to change.' },
+      { title: 'Local market knowledge', note: 'I know what people in Bicester search for, and who else is competing for those searches.' },
+      { title: 'Support that turns up', note: 'Small changes, urgent fixes and training, handled by the person who built the site.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Tell me about your business in Bicester."
+  ctaLede="A short note is plenty. I'll reply within one working day, usually with a question or two and an honest view of what it will take."
+/>

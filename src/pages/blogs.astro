@@ -90,7 +90,9 @@ const posts = [
         posts.map((post) => (
           <article class="post-card">
             <figure>
-              <img src={post.image} alt={post.alt} width="1024" height="512" loading="lazy" />
+              <a href={post.href} tabindex="-1" aria-hidden="true">
+                <img src={post.image} alt={post.alt} width="1024" height="512" loading="lazy" />
+              </a>
             </figure>
             <div class="pc-body">
               <h2><a href={post.href}>{post.title}</a></h2>

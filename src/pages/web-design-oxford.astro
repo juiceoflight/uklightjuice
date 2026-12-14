@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design in Oxford - LightJuice';
+const description =
+  'WordPress design and development for Oxford businesses, charities, research spin-outs and professional firms — accessible, fast and built to convert.';
+
+const areas = [
+  { label: 'Bicester', href: '/web-design-bicester/' },
+  { label: 'Brackley', href: '/web-design-brackley/' },
+  { label: 'Banbury', href: '/web-design-banbury/' },
+  { label: 'Buckingham', href: '/web-design-buckingham/' },
+  { label: 'Bicester villages', href: '/web-design-bicester-villages/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Oxford"
+  county="Oxfordshire"
+  heading="Web design for Oxford, without the agency overhead."
+  lede="Oxford is a crowded, expensive market to be visible in. I build fast, accessible WordPress sites for organisations that need to be found, understood and trusted — with one person doing the work."
+  intro={[
+    'The city punches well above its size: two universities and the research and spin-out companies around them, publishers, charities, museums, tourism, and a professional services sector that serves all of it. Competition for attention — and for search rankings — is genuinely tough, and city-centre rents make every wasted marketing pound hurt.',
+    'What works here is not volume. A site that loads quickly, states its offer precisely, meets accessibility standards and gives a researcher, a funder or a visitor an obvious next step will outperform a prettier one that does none of those things. I work on the unglamorous parts: structure, speed, semantics and content that says something specific.',
+  ]}
+  help={[
+    {
+      title: 'Accessibility as a default, not an audit',
+      text: 'Semantic HTML, keyboard-accessible components, sensible contrast and useful alternative text. Invaluable for the visitors who need it, and increasingly expected by funders and public-sector partners.',
+    },
+    {
+      title: 'Speed on a phone, on a train',
+      text: 'Much of Oxford’s traffic arrives on mobile from outside the city. Light pages, properly sized images and lean code keep the bounce rate down — which also makes good on the sustainability claims on your about page.',
+    },
+    {
+      title: 'Research and service pages that explain themselves',
+      text: 'For spin-outs, consultancies and charities: turning specialist work into pages a non-specialist can follow, with the evidence and the next step in the same place rather than three clicks apart.',
+    },
+    {
+      title: 'Content that competes in a crowded market',
+      text: 'Fewer, better pages aimed at searches you can realistically win, rather than a thin page for every keyword. That is how a small organisation outranks a large one on the specific question it answers best.',
+    },
+  ]}
+  band={{
+    eyebrow: 'Remote by default',
+    heading: 'Working with Oxford from a distance.',
+    text: 'I am based in Bicester, forty minutes away by road or rail. Most projects run on video calls and shared documents; site visits and workshops are easy to arrange when they genuinely help.',
+    points: [
+      { title: 'No waiting overnight', note: 'Weekly calls, shared staging links and answers the same working day.' },
+      { title: 'Measured, not asserted', note: 'Performance and accessibility tested with real tools, reported in plain English.' },
+      { title: 'One pair of hands', note: 'Strategy, design, build and maintenance handled by the same person.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Tell me about the organisation."
+  ctaLede="Oxford projects usually start with a question about audience: who needs to find this, and what should they do when they do? Send that much and we can take it from there."
+/>

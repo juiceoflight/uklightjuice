@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design for Bicester Villages - LightJuice';
+const description =
+  'Websites for businesses in the villages around Bicester — farms, pubs, wedding venues, holiday lets and home-based trades. Light pages that work on rural broadband.';
+
+const areas = [
+  { label: 'Bicester', href: '/web-design-bicester/' },
+  { label: 'Brackley', href: '/web-design-brackley/' },
+  { label: 'Banbury', href: '/web-design-banbury/' },
+  { label: 'Buckingham', href: '/web-design-buckingham/' },
+  { label: 'Oxford', href: '/web-design-oxford/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Bicester villages"
+  county="Oxfordshire"
+  heading="Websites for the villages around Bicester."
+  lede="Ambrosden, Launton, Marsh Gibbon, Stratton Audley, Fringford, Twyford, Chesterton, Wendlebury, Blackthorn, Newton Purcell — small places, real businesses, and a surprising amount of searching going on."
+  intro={[
+    'Village businesses are not small versions of town businesses. A farm shop, a wedding venue, three holiday cottages, a pub with a new kitchen, an equestrian yard and a consultancy run from a spare room all sell differently — and all of them get looked up by people who are not local yet.',
+    'The search is almost always specific and usually on a phone: a venue name plus “wedding”, a cottage plus “dog friendly”, a farm shop plus “open Sunday”. Broad marketing misses it. What works is a light, quick site with the right details in the right places, plus a Google profile that agrees with it.',
+  ]}
+  help={[
+    {
+      title: 'Direct bookings for holiday lets',
+      text: 'A site that takes enquiries and bookings without sending every guest through a platform that takes fifteen per cent. Availability, pricing and house rules kept simple enough to manage from a kitchen table.',
+    },
+    {
+      title: 'Venues that show the day properly',
+      text: 'Wedding and event venues live or die on photographs, capacity, access and a fast enquiry form. Galleries that still load on a weak signal, and one obvious way to ask about dates.',
+    },
+    {
+      title: 'Village trades and services',
+      text: 'For electricians, builders, groomers and cleaners working out of a village: a page per service, the villages you cover named explicitly, and a phone number that is one tap away from the top of the page.',
+    },
+    {
+      title: 'Farm shops, pubs and rural retail',
+      text: 'Opening hours that are always right, what is in season this week, events and a simple way to order or reserve — all editable in minutes, without calling a developer.',
+    },
+  ]}
+  band={{
+    eyebrow: 'Rural broadband is a design constraint',
+    heading: 'If it loads in a farmyard, it flies in town.',
+    text: 'Patchy connections are normal out here, so I build pages that work on a weak signal: small images, no heavy sliders, no scripts that stall before the phone number appears.',
+    points: [
+      { title: 'I come to you', note: 'Site visits, photography guidance and training in your own building.' },
+      { title: 'Named coverage', note: 'The villages you serve are written into the pages, so local searches find you.' },
+      { title: 'Practical upkeep', note: 'Hours, menus and availability you can change yourself in minutes.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Tell me about the business and the village."
+  ctaLede="A short note is enough — what you do, where you are, and how people find you now. I'll say what a website would change and what it would cost."
+/>

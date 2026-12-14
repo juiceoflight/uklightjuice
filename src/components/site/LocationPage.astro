@@ -1,0 +1,137 @@
+---
+import Site from '../../layouts/Site.astro';
+import LocalBand from './LocalBand.astro';
+import ContactCta from './ContactCta.astro';
+
+interface HelpItem {
+  title: string;
+  text: string;
+}
+
+interface Point {
+  title: string;
+  note: string;
+}
+
+interface Area {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  place: string;
+  county: string;
+  heading: string;
+  lede: string;
+  intro: string[];
+  help: HelpItem[];
+  band: { eyebrow?: string; heading: string; text: string; points: Point[] };
+  areas: Area[];
+  ctaHeading: string;
+  ctaLede: string;
+}
+
+const { title, description, place, county, heading, lede, intro, help, band, areas, ctaHeading, ctaLede } =
+  Astro.props;
+---
+
+<Site title={title} description={description}>
+  <section class="wrap page-hero">
+    <p class="eyebrow">{place} · {county}</p>
+    <h1>{heading}</h1>
+    <p class="lede">{lede}</p>
+  </section>
+
+  <section class="wrap sec--tight">
+    <div class="loc-intro">
+      {intro.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec-head">
+      <p class="eyebrow">How I can help</p>
+      <h2 style="margin-top:16px">What a good website does for a {place} business.</h2>
+    </div>
+
+    <div class="rows">
+      {
+        help.map((item, index) => (
+          <article class="row">
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <div>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <LocalBand
+    eyebrow={band.eyebrow ?? 'Working locally'}
+    heading={band.heading}
+    text={band.text}
+    points={band.points}
+  />
+
+  <section class="wrap sec sec--tight">
+    <div class="sec-head">
+      <p class="eyebrow">Also covering</p>
+      <h2 style="margin-top:16px">Websites for businesses nearby.</h2>
+    </div>
+    <ul class="loc-areas">
+      {
+        areas.map((area) => (
+          <li>
+            <a href={area.href}>
+              {area.label} <span class="arrow">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ContactCta eyebrow="Next step" heading={ctaHeading} lede={ctaLede} />
+</Site>
+
+<style>
+  .loc-intro {
+    display: grid;
+    gap: 18px;
+    max-width: 72ch;
+    font-size: clamp(1rem, 1.15vw, 1.08rem);
+    color: var(--ink-soft);
+  }
+
+  .loc-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    list-style: none;
+    margin: clamp(22px, 3vw, 30px) 0 0;
+    padding: 0;
+  }
+
+  .loc-areas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .loc-areas a:hover {
+    border-color: #d3cfba;
+    transform: translateY(-2px);
+  }
+</style>

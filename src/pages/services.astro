@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import LocalBand from '../components/site/LocalBand.astro';
 import ContactCta from '../components/site/ContactCta.astro';
+import Faq from '../components/site/Faq.astro';
 
 const title = 'Website Design & Development Services - LightJuice';
 const description =
@@ -145,6 +146,46 @@ const description =
       { title: 'Meet in person', note: 'See designs on a real screen, with real feedback.' },
       { title: 'Faster decisions', note: 'No waiting overnight for a reply.' },
       { title: 'Local search knowledge', note: 'Bicester, Brackley, Banbury and the villages.' },
+    ]}
+  />
+
+  <Faq
+    eyebrow="Services & results"
+    heading="Will it actually bring me more business?"
+    lede="Questions about what each service is for, how quickly it shows up in enquiries, and what has to be true for a website to earn its keep."
+    items={[
+      {
+        q: 'How will a new website actually bring me more business?',
+        a: 'Three things do the work: a clear statement of what you sell, proof that you can deliver it, and an obvious next step. Most local sites are vague on the first, silent on the second and hide the third. Fixing that, then making the pages fast and easy to find, is what turns visitors into enquiries.',
+      },
+      {
+        q: 'How soon will I see more enquiries?',
+        a: 'If people already reach your site, better structure and clearer calls to action can change enquiry numbers within weeks. Search visibility takes longer — usually three to six months of consistent work. Anyone promising page one in a fortnight is selling something other than web design.',
+      },
+      {
+        q: 'Can you help me rank for searches in my town?',
+        a: 'Yes, and for a local business that is usually the highest-value work. Service pages written around what customers actually type, location pages for the towns and villages you cover, schema markup, and a Google Business Profile that matches the site.',
+      },
+      {
+        q: 'Do you write the copy?',
+        a: 'I can. Service and location copy is drafted from a conversation with you, then edited until it sounds like your business rather than a marketing template. Search terms are worked in where they belong, not stuffed into every paragraph.',
+      },
+      {
+        q: 'My site gets visitors but no enquiries. Can you fix that?',
+        a: 'Often, and it is cheaper than starting again. I look at what a first-time visitor sees, how quickly the page loads, whether the offer is clear, and how many steps it takes to get in touch. A conversion review is a small project with a measurable outcome.',
+      },
+      {
+        q: 'Do you build online shops that sell?',
+        a: 'WooCommerce shops with sensible product structure, a checkout that works on a phone, and the subscriptions or unusual delivery schedules that off-the-shelf setups struggle with. I also fix existing shops that are losing sales at checkout.',
+      },
+      {
+        q: 'Can you make my existing site faster without a rebuild?',
+        a: 'Sometimes. Caching, image handling, hosting and plugin bloat can often be sorted without a redesign. I measure before and after with Core Web Vitals, so the improvement is a number rather than an opinion.',
+      },
+      {
+        q: 'Should I be spending on ads as well?',
+        a: 'Only once the site converts. Paid traffic to a slow, confusing site just buys expensive proof that it does not work. I do not manage ad campaigns, but I build the pages they point at and will work alongside whoever runs them.',
+      },
     ]}
   />
 

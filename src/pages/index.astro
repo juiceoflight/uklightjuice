@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import WorkGrid from '../components/site/WorkGrid.astro';
 import LocalBand from '../components/site/LocalBand.astro';
 import ContactCta from '../components/site/ContactCta.astro';
+import Faq from '../components/site/Faq.astro';
 
 const title = 'Bicester Web Designer & Developer - LightJuice';
 const description =
@@ -183,6 +184,46 @@ const description =
       </article>
     </div>
   </section>
+
+  <Faq
+    eyebrow="Common questions"
+    heading="What people ask before they commission a website."
+    lede="The same handful of questions comes up in almost every first conversation. Here are the answers, without the sales language."
+    items={[
+      {
+        q: 'How much does a website cost?',
+        a: 'It depends on what the site has to do. A well-built brochure site for a small business is a fixed price agreed after a conversation about pages, content and features; a shop or a booking system costs more. You get a written price before any work starts, and I will say when a cheaper route would serve you just as well.',
+      },
+      {
+        q: 'How long will it take?',
+        a: 'A straightforward brochure site usually takes four to six weeks from the first conversation to launch. Most of that is content and feedback rather than code. Shops, membership sites and anything with integrations take longer, and I would rather give you a realistic date than an optimistic one.',
+      },
+      {
+        q: 'Do I have to write the content myself?',
+        a: 'No, but your input matters. I can structure the pages, draft the copy from a conversation or your notes, and edit what you have already written. What I will not do is fill the site with generic text that could belong to any business.',
+      },
+      {
+        q: 'Can you work with my existing WordPress site?',
+        a: 'Yes. Some sites need tidying, some need a new theme, and some are better rebuilt. I will look at the code, the plugins and the hosting and tell you which of those is true — including when the honest answer is to leave it alone.',
+      },
+      {
+        q: 'Will I be able to update it myself?',
+        a: 'Yes. Every site comes with a short handover session, written notes and a staging copy to practise on. If you would rather not touch it, ongoing care covers the small changes for you.',
+      },
+      {
+        q: 'Will the site show up on Google?',
+        a: 'Clear pages, sensible structure, fast loading and consistent local details give you the best chance, and that is what I build. Nobody can guarantee a position. For local searches, the work usually shows within three to six months.',
+      },
+      {
+        q: 'Who owns the website and the domain?',
+        a: 'You do. The domain is registered in your name, and the hosting, content and code are yours and can be moved to another developer at any time. No lock-in and no licence fees on my work.',
+      },
+      {
+        q: 'What happens after the site goes live?',
+        a: 'Updates, security, backups and monitoring — either on a monthly care plan or as and when you need them. A website is a service, not a one-off purchase, and the first quiet month is usually when a plugin needs attention.',
+      },
+    ]}
+  />
 
   <ContactCta
     eyebrow="Get in touch"

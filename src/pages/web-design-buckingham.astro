@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design in Buckingham - LightJuice';
+const description =
+  'Websites for independent businesses and professional services in Buckingham — quiet, well-built sites that earn trust and enquiries.';
+
+const areas = [
+  { label: 'Bicester', href: '/web-design-bicester/' },
+  { label: 'Brackley', href: '/web-design-brackley/' },
+  { label: 'Banbury', href: '/web-design-banbury/' },
+  { label: 'Oxford', href: '/web-design-oxford/' },
+  { label: 'Bicester villages', href: '/web-design-bicester-villages/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Buckingham"
+  county="Buckinghamshire"
+  heading="Websites for Buckingham’s independent businesses."
+  lede="A small county town where reputation travels faster than advertising. The website has one job: to make that reputation easy to check."
+  intro={[
+    'Buckingham is the kind of place where someone is recommended by a neighbour, then looks you up before they call. That look-up is the moment the work is won or lost. A dated site, a missing phone number or a page untouched since 2018 undoes a good recommendation in about four seconds.',
+    'The town’s businesses are mostly small and mostly excellent at what they do: independent shops, solicitors and accountants, therapists and clinics, trades, and a cluster of research and education-adjacent ventures around the university. None of them need a sprawling website. They need a short, well-argued one that answers the questions a cautious customer asks.',
+  ]}
+  help={[
+    {
+      title: 'Credibility in the first screen',
+      text: 'What you do, who you do it for, and the evidence — qualifications, years in practice, a photograph of a real person, a phone number that works. In a town this size, trust is the conversion mechanism.',
+    },
+    {
+      title: 'Professional services written properly',
+      text: 'For solicitors, accountants and consultants: plain-English explanations of each service, fee structures published where they can be, and articles that demonstrate expertise instead of claiming it.',
+    },
+    {
+      title: 'Small sites, done well',
+      text: 'Four or five pages that load fast, read well and are easy to update. No page-builder licences you will never use, and no features that exist only to fill a proposal document.',
+    },
+    {
+      title: 'Local visibility without shouting',
+      text: 'Buckingham, the villages towards Bicester and the commuter belt to Milton Keynes. A tidy Google profile, consistent details and named location pages cover more ground than paid ads at this scale.',
+    },
+  ]}
+  band={{
+    eyebrow: 'Quiet, careful work',
+    heading: 'Short projects, built to last.',
+    text: 'Buckingham is a short drive from Bicester. Projects here tend to be small, considered and long-lived, which suits how I like to work — and the site is still supported years after launch.',
+    points: [
+      { title: 'Fixed scope, fixed price', note: 'You know what the site costs and what is included before work begins.' },
+      { title: 'Yours to keep', note: 'Domain, hosting and content stay in your name and can be moved at any time.' },
+      { title: 'Someone to call', note: 'Updates and small changes handled by the developer who built the site.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Start with a conversation."
+  ctaLede="Tell me who your customers are and what you would like them to do on the site. I'll tell you what is worth building — and what is not."
+/>

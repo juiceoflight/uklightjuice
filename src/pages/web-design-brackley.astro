@@ -1,0 +1,59 @@
+---
+import LocationPage from '../components/site/LocationPage.astro';
+
+const title = 'Web Design in Brackley - LightJuice';
+const description =
+  'WordPress web design for Brackley businesses — engineering firms, independent shops and trades on the Northamptonshire border. Local, practical, no agency layers.';
+
+const areas = [
+  { label: 'Bicester', href: '/web-design-bicester/' },
+  { label: 'Banbury', href: '/web-design-banbury/' },
+  { label: 'Buckingham', href: '/web-design-buckingham/' },
+  { label: 'Oxford', href: '/web-design-oxford/' },
+  { label: 'Bicester villages', href: '/web-design-bicester-villages/' },
+];
+---
+
+<LocationPage
+  title={title}
+  description={description}
+  place="Brackley"
+  county="Northamptonshire"
+  heading="Websites for Brackley businesses, on both sides of the border."
+  lede="Brackley sits where Northamptonshire meets Oxfordshire and Buckinghamshire, with a motor racing supply chain on its doorstep and a high street that depends on local loyalty. I build websites that make both work harder."
+  intro={[
+    'Behind the Formula 1 team that shares the town’s postcode sits a deep bench of engineering, fabrication, composites and logistics firms. Their websites are often the least convincing thing about them: a logo, a list of machines and a contact page last updated in 2016. Buyers in a supply chain check you online before they ask for a quote, and a thin site quietly loses work to a competitor with better photographs and clearer capability pages.',
+    'At the other end of town, independents compete with a short drive to Bicester, Banbury and Milton Keynes. Their job is different: opening hours that are easy to find, a reason to choose the shop on the high street, and a way to order or book without asking customers to phone during working hours.',
+  ]}
+  help={[
+    {
+      title: 'Capability pages that win contracts',
+      text: 'For engineering and manufacturing firms: clear pages on what you make, the tolerances you hold, the sectors you supply and the accreditations you carry — written for a buyer comparing three suppliers in three browser tabs.',
+    },
+    {
+      title: 'Enquiries that arrive complete',
+      text: 'Quote forms with the fields you actually need, a place to attach a drawing or a spec, and a notification that reaches the right inbox so you can respond the same day rather than chasing basics for a week.',
+    },
+    {
+      title: 'Found by the surrounding towns',
+      text: 'Brackley searches are split between the town, the villages towards Silverstone and the commuter belt around Buckingham. Named location pages and a properly completed Google Business Profile do more for this than any advert.',
+    },
+    {
+      title: 'A shop window that stays current',
+      text: 'Seasonal opening hours, new stock, events and offers you can change yourself in a few minutes — without emailing anyone or waiting for a developer to be free.',
+    },
+  ]}
+  band={{
+    eyebrow: 'The border is not a barrier',
+    heading: 'A short run up the A43.',
+    text: 'I work with businesses across Northamptonshire, Buckinghamshire and Oxfordshire on the same terms. Most of the work happens remotely; the conversations that matter happen in person.',
+    points: [
+      { title: 'One person, start to finish', note: 'The person who quotes is the person who designs, builds and answers the phone afterwards.' },
+      { title: 'Written for two audiences', note: 'Local customers and national buyers read a site differently — both need to find what they came for.' },
+      { title: 'Straight pricing', note: 'A fixed price for a defined scope, agreed before any work begins.' },
+    ],
+  }}
+  areas={areas}
+  ctaHeading="Tell me what your Brackley business needs."
+  ctaLede="Whether it is a first proper website or a rebuild that finally looks like the company behind it, start with a short note and I'll give you a straight answer."
+/>
