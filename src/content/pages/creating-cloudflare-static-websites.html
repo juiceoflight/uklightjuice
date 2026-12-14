@@ -1,0 +1,17 @@
+<p>Somewhere along the line we accepted that a small brochure website has to live on a server with a control panel, a database and a monthly invoice. It does not. Six pages of text and pictures can be built on a laptop, stored as plain files, and published without anything running in the background.</p>
+
+<h3>Stage one: build it locally</h3>
+
+<p>The site is written and previewed on your own computer. A local development address stands in for the real domain, so pages, images and links can be tested properly before anyone else sees them. Nothing is public, nothing is uploaded, and nothing costs anything.</p>
+
+<h3>Stage two: put it in GitHub</h3>
+
+<p>The finished files go into a repository on GitHub. This is partly a backup and partly a history: every change is recorded, so a broken afternoon can be undone. It also gives the host somewhere to collect the site from, which removes the familiar routine of dragging folders over FTP and hoping the right ones arrived.</p>
+
+<h3>Stage three: serve it from Cloudflare</h3>
+
+<p>Cloudflare watches that repository. When new work is pushed, it builds the site and publishes the result to its global network. A Worker sits in front of it, answering requests and handling the domain and its certificate. There is no server to patch, no PHP version to fret about, and no database to be attacked.</p>
+
+<h3>Is this a good way to work?</h3>
+
+<p>For a static brochure site, yes — emphatically. It is fast, cheap and very hard to break. The honest caveats are about editing. Content changes need a developer, or at least someone comfortable with a text editor, and there is no admin screen to log into. If the site changes weekly, WordPress still earns its keep. If it mostly sits still, this route is quieter, quicker and far cheaper to run.</p>

@@ -1,0 +1,11 @@
+---
+import Post from '../layouts/Post.astro';
+import content from '../content/pages/creating-cloudflare-static-websites.html?raw';
+
+const title = 'Creating Cloudflare static websites';
+const description =
+  'How a brochure site moves from a laptop to GitHub and on to Cloudflare — and whether that is a sensible way to build and host one.';
+const image = '/images/2026/12/lightjuice-cloudflare-static-websites.webp';
+---
+
+<Post title={title} description={description} image={image} category="Cloudflare · Static sites" html={content} />
