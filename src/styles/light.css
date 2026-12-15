@@ -544,6 +544,10 @@ p {
 
 /* horizontal cards: the client screenshots are only 263px wide, so they are
    shown at (or below) native size instead of being blown up */
+.work-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .work-item {
   display: grid;
   grid-template-columns: 214px 1fr;
